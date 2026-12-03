@@ -366,7 +366,8 @@
       <div class="meta">Solo project, with Claude as pair programmer · Python · JavaScript · LLM APIs</div>
       <p>An AI assistant that has read every project in my GitHub account. Ask it about the code or the design decisions, and each claim in the answer links to the exact file and lines. When I push a change or add a project, it re-indexes itself.</p>
       <ul>
-        <li>Wrote the <b>BM25 search engine</b> from scratch, with a tokenizer for both Hebrew and code. It finds the right file in the top 5 for <b>87%</b> of 38 test questions.</li>
+        <li>Wrote the <b>BM25 search engine</b> from scratch, with a tokenizer for both Hebrew and code. It finds the right file in the top 5 for <b>95%</b> of 38 test questions.</li>
+        <li>Built a <b>knowledge graph</b> of the code (16k relations, each with file-and-line evidence) for <b>impact analysis</b> ("what breaks if I change this?"), plus a <b>proactive scan</b> that finds and tracks problems across all projects.</li>
         <li>Built <b>incremental GitHub sync</b> through polling, a webhook and a scheduled Action. Only the repos that changed are re-indexed, without downtime.</li>
         <li>Ported the same engine to JavaScript for a serverless demo, with a test that keeps both runtimes' results identical.</li>
       </ul>

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>yakov.LLM – Case Study | Yakov Ashgar</title>
-<meta name="description" content="yakov.LLM – an AI assistant by Yakov Ashgar that has read every project on his GitHub, answers in Hebrew or English with citations to the exact lines, and re-indexes itself on every push. BM25 search written from scratch, 87% top-5 retrieval accuracy.">
+<meta name="description" content="yakov.LLM – an AI assistant by Yakov Ashgar that has read every project on his GitHub, answers in Hebrew or English with citations to the exact lines, and re-indexes itself on every push. BM25 search written from scratch, a knowledge graph of the code with impact analysis, and a proactive code scan.">
 <meta name="author" content="Yakov Ashgar">
 <link rel="canonical" href="https://yakov-ashgar27.github.io/yakov-llm.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="yakov.LLM – Case Study | Yakov Ashgar">
-<meta property="og:description" content="yakov.LLM – an AI assistant by Yakov Ashgar that has read every project on his GitHub, answers in Hebrew or English with citations to the exact lines, and re-indexes itself on every push. BM25 search written from scratch, 87% top-5 retrieval accuracy.">
+<meta property="og:description" content="yakov.LLM – an AI assistant by Yakov Ashgar that has read every project on his GitHub, answers in Hebrew or English with citations to the exact lines, and re-indexes itself on every push. BM25 search written from scratch, a knowledge graph of the code with impact analysis, and a proactive code scan.">
 <meta property="og:url" content="https://yakov-ashgar27.github.io/yakov-llm.html">
 <meta property="og:site_name" content="Yakov Ashgar">
 <meta property="og:image" content="https://yakov-ashgar27.github.io/photo.jpg">
@@ -349,6 +349,16 @@ score += idf(term) * tf * (K1 + 1) / (tf + K1 * (1 - B + B * length / avg_length
     <div class="r"><b>Tested at scale</b><span>750 auto-generated questions about random functions and files, in Hebrew and English. 93% reach the right file; the misses are names like <code>__init__</code> that are ambiguous by nature.</span></div>
   </div>
 
+  <h2>it models the code, then reasons about it</h2>
+  <p>Version 3.0 turns the fact cards into a connected map of every project, and decides per question how much work it needs: a direct answer, a wider search, or a multi-step investigation. Every analysis is plain, deterministic code, so it adds no model calls and no cost.</p>
+  <div class="role">
+    <div class="r"><b>A knowledge graph</b><span>About 5,500 components and 16,000 typed relations: calls, imports, renders, which endpoint a frontend call reaches, which table a function reads or writes, which setting configures it, which test covers it. Each relation keeps the file and line that prove it and a confidence. Checked against plain text search: 100% precision.</span></div>
+    <div class="r"><b>"What breaks if I change this?"</b><span>A ranked impact map: every affected component with its distance, the evidence, the risk, whether the link is proven or only possible at runtime, and the tests to run. The real callers that reach the answer went from 77% to 96%.</span></div>
+    <div class="r"><b>It looks for problems on its own</b><span>A scan of every project for security, reliability, testing and documentation issues, each with evidence, impact, a suggested fix and a confidence. It tracks each finding as new, changed or fixed, and never edits code by itself.</span></div>
+    <div class="r"><b>Honest comparisons</b><span>"Which project is closest to production?" is answered by 10 fixed criteria shown openly (tests, endpoint coverage, CI, Docker, docs, open findings…), never by an invented score. Questions about all projects now see 100% of them, up from 56%.</span></div>
+    <div class="r"><b>A control center</b><span>A dashboard with each project's readiness, the findings, the graph and an impact explorer, all from live data.</span></div>
+  </div>
+
   <h2>it remembers, carefully</h2>
   <p>Talk to it today and come back next week, and it remembers what you asked about. What visitors tell it is a different matter: a claim from a stranger is not a fact about my code.</p>
   <div class="role">
@@ -368,10 +378,10 @@ score += idf(term) * tf * (K1 + 1) / (tf + K1 * (1 - B + B * length / avg_length
   <h2>measured, not guessed</h2>
   <p>I wrote 38 questions with known answers, 20 in Hebrew and 18 in English, and score the search over all 11 projects on every change. A question is a hit when the file that holds the answer is in the top five results.</p>
   <div class="stats" style="margin-top:0">
-    <div class="stat"><div class="n">89%</div><div class="l">of questions find the right file in the top 5</div></div>
+    <div class="stat"><div class="n">95%</div><div class="l">of questions find the right file in the top 5 (67% on three hidden sets never used for tuning)</div></div>
     <div class="stat"><div class="n">75→95%</div><div class="l">Hebrew questions, before and after the bilingual glossary</div></div>
     <div class="stat"><div class="n">&lt;1 ms</div><div class="l">per search, in Python or in the browser</div></div>
-    <div class="stat"><div class="n">50</div><div class="l">automated tests, plus guards that fail CI if accuracy drops</div></div>
+    <div class="stat"><div class="n">77</div><div class="l">automated tests, plus a regression guard that fails CI if any measured score drops</div></div>
   </div>
   <ul class="plain" style="margin-top:14px">
     <li>The same search engine runs in <b>Python</b> on the server and in <b>JavaScript</b> in the browser. A test runs both on every question and requires identical results.</li>
@@ -389,7 +399,7 @@ score += idf(term) * tf * (K1 + 1) / (tf + K1 * (1 - B + B * length / avg_length
 
   <h2>tech stack</h2>
   <div class="chips">
-    <span class="chip">Python (standard library)</span><span class="chip">BM25</span><span class="chip">RAG</span><span class="chip">Gemini · Groq · Claude APIs</span><span class="chip">Server-Sent Events</span><span class="chip">Vanilla JavaScript</span><span class="chip">PWA &amp; service worker</span><span class="chip">GitHub Actions</span><span class="chip">GitHub Pages</span><span class="chip">Docker · Render</span><span class="chip">Python ast</span><span class="chip">Word · PDF · PowerPoint parsing</span><span class="chip">pytest · Playwright</span>
+    <span class="chip">Python (standard library)</span><span class="chip">BM25</span><span class="chip">RAG</span><span class="chip">Gemini · Groq · Claude APIs</span><span class="chip">Server-Sent Events</span><span class="chip">Vanilla JavaScript</span><span class="chip">PWA &amp; service worker</span><span class="chip">GitHub Actions</span><span class="chip">GitHub Pages</span><span class="chip">Docker · Render</span><span class="chip">Python ast</span><span class="chip">Knowledge graph</span><span class="chip">Static analysis</span><span class="chip">Word · PDF · PowerPoint parsing</span><span class="chip">pytest · Playwright</span>
   </div>
 
   <div class="nextp">
