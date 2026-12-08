@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yakov Ashgar | Information Systems & AI</title>
-<meta name="description" content="Yakov Ashgar (יעקב אשגר) – Information Systems student, AI specialization, University of Haifa. Projects: FitVision AI, FeatureLedger, DocMind, PulsePort Analytics, WiFi-Doctor, GuardStream, yakov.LLM, The Map Lies, Bomberman. Systems analysis, project management, Python, SQL, React. Former combat commander.">
+<meta name="description" content="Yakov Ashgar (יעקב אשגר) – B.Sc. Information Systems student (AI specialization), University of Haifa, seeking student roles in PMO, technology project management and systems analysis. Available from January 2027, 2.5–3 days/week, Haifa &amp; North / hybrid. Projects: FitVision AI, GuardStream, SmartSub, yakov.LLM, FeatureLedger, DocMind, PulsePort Analytics, WiFi-Doctor. Requirements, DFD, ERD, BPMN, Scrum, Python, SQL.">
 <meta name="author" content="Yakov Ashgar">
 <link rel="canonical" href="https://yakov-ashgar27.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Yakov Ashgar | Information Systems & AI">
-<meta property="og:description" content="Yakov Ashgar (יעקב אשגר) – Information Systems student, AI specialization, University of Haifa. Projects: FitVision AI, FeatureLedger, DocMind, PulsePort Analytics, WiFi-Doctor, GuardStream, yakov.LLM, The Map Lies, Bomberman. Systems analysis, project management, Python, SQL, React. Former combat commander.">
+<meta property="og:description" content="Yakov Ashgar (יעקב אשגר) – B.Sc. Information Systems student (AI specialization), University of Haifa, seeking student roles in PMO, technology project management and systems analysis. Available from January 2027, 2.5–3 days/week, Haifa &amp; North / hybrid. Projects: FitVision AI, GuardStream, SmartSub, yakov.LLM, FeatureLedger, DocMind, PulsePort Analytics, WiFi-Doctor. Requirements, DFD, ERD, BPMN, Scrum, Python, SQL.">
 <meta property="og:url" content="https://yakov-ashgar27.github.io/">
 <meta property="og:site_name" content="Yakov Ashgar">
 <meta property="og:image" content="https://yakov-ashgar27.github.io/photo.jpg">
@@ -280,13 +280,142 @@
   .nextp small { display: block; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
   @media (max-width: 680px) { .nextp { grid-template-columns: 1fr; } }
   svg.level { image-rendering: pixelated; }
+
+  /* ---------- recruiter upgrade ---------- */
+  .btn.cv svg { width: 17px; height: 17px; }
+  .avail { flex-wrap: wrap; row-gap: 2px; }
+  .avail b { font-weight: 500; }
+  .avail .sep { margin: 0 2px; }
+  @media (max-width: 480px) { .avail { border-radius: 12px; } .avail .sep:first-of-type { display: none; } .avail b { flex-basis: calc(100% - 20px); } }
+  .g-bar { min-width: 8px; }
+  .seek { font-size: 15px; margin: -6px 0 18px; padding-left: 12px; border-left: 3px solid var(--accent); }
+  .seek b { color: var(--text); }
+  .availbox { margin-top: 22px; }
+  .availbox .fact .s { font-size: 13px; color: var(--muted); line-height: 1.4; }
+  @media (max-width: 860px) { .availbox.facts { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 420px) { .availbox.facts { grid-template-columns: 1fr; } }
+
+  .intro { color: var(--muted); max-width: 760px; margin: -6px 0 18px; }
+  .pcard + .pcard { margin-top: 18px; }
+  .pv { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 4px; }
+  .pv > div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; font-size: 14px; line-height: 1.5; }
+  .pv b { display: block; font-family: "Roboto Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); font-weight: 500; margin-bottom: 2px; }
+  @media (max-width: 520px) { .pv { grid-template-columns: 1fr; } }
+  .pcard .delivered { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 500; margin: 12px 0 -4px; }
+  .tag.m { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: var(--accent-soft); color: var(--accent); }
+  .badge.wip { border-color: #d97706; color: #d97706; }
+  button.btn { font-family: inherit; cursor: pointer; }
+  .featured .media.schema { background: var(--card); display: flex; align-items: center; justify-content: center; }
+  .featured .media.schema svg { width: 100%; height: 100%; padding: 14px; background: none; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
+  @media (max-width: 900px) { .grid3 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 620px) { .grid3 { grid-template-columns: 1fr; } }
+  .sub-h + .pcard { margin-top: 14px; }
+  button.media { font: inherit; color: inherit; border: 0; padding: 0; width: 100%; cursor: pointer; }
+  h3.sub-h { font-weight: 400; font-size: 1.15rem; color: var(--muted); margin: 44px 0 0; text-transform: lowercase; }
+
+  /* artifact showcase */
+  .agrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 860px) { .agrid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .agrid { grid-template-columns: 1fr; } }
+  .acard { border: 1px solid var(--line); border-radius: 14px; background: var(--bg); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; transition: transform .2s, border-color .2s; }
+  .acard:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .acard .thumb { aspect-ratio: 16/8; background: var(--card); border-bottom: 1px solid var(--line); padding: 10px 14px; }
+  .acard .thumb svg { width: 100%; height: 100%; display: block; }
+  .acard .ab { padding: 12px 16px 16px; display: flex; flex-direction: column; flex: 1; }
+  .acard h3 { margin: 4px 0 4px; }
+  .acard p { font-size: 14px; color: var(--muted); margin: 0 0 10px; flex: 1; }
+  .acard .foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .owner { font-size: 12px; color: var(--muted); }
+  .owner::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 6px; vertical-align: 1px; }
+  .owner.team::before { background: transparent; border: 1.5px solid var(--accent); }
+  .k-s { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+  .k-a { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+  .k-f { fill: var(--accent); }
+  .k-l { fill: var(--line); }
+  .k-t { fill: var(--muted); font: 500 9px "Roboto Mono", monospace; }
+
+  /* spec modal */
+  dialog.spec { width: min(940px, calc(100vw - 20px)); max-height: calc(100dvh - 20px); padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--bg); color: var(--text); box-shadow: 0 24px 64px rgba(0,0,0,.28); }
+  dialog.spec:focus { outline: none; }
+  dialog.spec::backdrop { background: rgba(12,14,18,.58); backdrop-filter: blur(2px); }
+  dialog.spec[open] { display: flex; flex-direction: column; animation: pop .18s ease-out; }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .spec-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 14px 20px 12px; border-bottom: 1px solid var(--line); }
+  .spec-head h3 { font-size: 1.25rem; margin: 2px 0 0; }
+  .spec-close { background: none; border: 1px solid var(--line); color: var(--text); border-radius: 8px; width: 34px; height: 34px; font-size: 18px; line-height: 1; cursor: pointer; flex-shrink: 0; }
+  .spec-close:hover { border-color: var(--accent); color: var(--accent); }
+  .spec-body { padding: 16px 20px 22px; overflow-y: auto; overscroll-behavior: contain; }
+  .spec-body h4 { font-size: 12px; font-family: "Roboto Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); font-weight: 500; margin: 22px 0 8px; }
+  .spec-body h4:first-child { margin-top: 0; }
+  .spec-body p { font-size: 15px; }
+  .spec-body .table { font-size: 14px; }
+  .spec-body .tr2 > div { font-size: 14px; }
+  .tr2.c4 { grid-template-columns: 70px 1.6fr 80px 2fr; }
+  @media (max-width: 680px) { .tr2.c4 { grid-template-columns: 1fr; } }
+  .spec-foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .diagram { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 10px; overflow-x: auto; }
+  .diagram svg { display: block; width: 100%; min-width: 640px; height: auto; }
+  .d-box { fill: var(--bg); stroke: var(--muted); stroke-width: 1.3; }
+  .d-proc { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+  .d-store { fill: var(--bg); stroke: var(--muted); stroke-width: 1.3; }
+  .d-line { fill: none; stroke: var(--muted); stroke-width: 1.3; }
+  .d-lane { fill: none; stroke: var(--line); stroke-width: 1.3; }
+  .d-gw { fill: var(--bg); stroke: var(--accent); stroke-width: 1.5; }
+  .d-ev { fill: var(--bg); stroke: #16a34a; stroke-width: 2; }
+  .d-end { fill: var(--bg); stroke: #dc2626; stroke-width: 3.2; }
+  .d-arrow { fill: var(--muted); }
+  .d-t { fill: var(--text); font: 500 12px Roboto, system-ui, sans-serif; }
+  .d-s { fill: var(--muted); font: 400 10.5px Roboto, system-ui, sans-serif; }
+  .d-id { fill: var(--accent); font: 500 10.5px "Roboto Mono", monospace; }
+  .mini-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .mini-stats > div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .mini-stats b { display: block; font-size: 1.35rem; color: var(--accent); font-weight: 700; line-height: 1.1; }
+  .mini-stats span { font-size: 12.5px; color: var(--muted); line-height: 1.35; display: block; }
+  @media (max-width: 620px) { .mini-stats { grid-template-columns: 1fr 1fr; } }
+  .outline { columns: 2; column-gap: 24px; margin: 0; padding-left: 20px; font-size: 14px; }
+  .outline li { margin: 3px 0; break-inside: avoid; }
+  .outline li.mine { color: var(--accent); font-weight: 500; }
+  @media (max-width: 560px) { .outline { columns: 1; } }
+  .moscow { display: inline-block; font: 500 11px "Roboto Mono", monospace; border-radius: 4px; padding: 1px 6px; border: 1px solid var(--accent); color: var(--accent); }
+  .moscow.should { border-color: var(--muted); color: var(--muted); }
+
+  .gantt { position: relative; font-size: 12.5px; }
+  .g-row { display: grid; grid-template-columns: 190px 1fr; align-items: center; min-height: 24px; }
+  .g-row .lbl { color: var(--muted); padding-right: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .g-row .lbl b { color: var(--text); font-family: "Roboto Mono", monospace; font-weight: 500; margin-right: 4px; }
+  .g-track { position: relative; height: 24px; }
+  .g-track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed var(--line); }
+  .g-bar { position: absolute; top: 5px; height: 14px; border-radius: 999px; background: var(--accent-soft); border: 1.5px solid var(--accent); }
+  .g-gap { position: absolute; top: 0; bottom: 0; background: var(--line); opacity: .55; border-radius: 4px; }
+  .g-ms { position: absolute; top: 6px; width: 11px; height: 11px; background: var(--muted); transform: translateX(-50%) rotate(45deg); }
+  .g-ms.key { background: var(--accent); }
+  .g-head { font-family: "Roboto Mono", monospace; font-size: 11px; color: var(--muted); text-transform: uppercase; }
+  .g-head .g-track::before { display: none; }
+  .g-head span { position: absolute; top: 4px; }
+  @media (max-width: 620px) { .g-row { grid-template-columns: 74px 1fr; } .g-row .lbl span { display: none; } }
+  .ms-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px 14px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 13.5px; }
+  .ms-list li b { font-family: "Roboto Mono", monospace; font-weight: 500; color: var(--accent); margin-right: 6px; }
+
+  .heat { display: grid; grid-template-columns: 26px repeat(5, 1fr); grid-auto-rows: 44px; gap: 3px; max-width: 420px; font-size: 11px; }
+  .heat .ax { display: flex; align-items: center; justify-content: center; color: var(--muted); font-family: "Roboto Mono", monospace; }
+  .heat .c { border-radius: 6px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px; padding: 2px; font: 500 10.5px "Roboto Mono", monospace; }
+  .heat .lo { background: rgba(34,197,94,.14); } .heat .md { background: rgba(245,158,11,.2); } .heat .hi { background: rgba(220,38,38,.2); }
+  .heat .c span { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 0 3px; color: var(--text); }
+  .risk-wrap { display: grid; grid-template-columns: 420px 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 760px) { .risk-wrap { grid-template-columns: 1fr; } }
+  .sev { font: 700 12px "Roboto Mono", monospace; color: #dc2626; }
+
+  .flinks { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-bottom: 8px; font-size: 14px; }
+  .flinks a { color: var(--text); }
+  .flinks a:hover { color: var(--accent); }
 </style>
 </head>
 <body>
 <header>
   <nav class="nav">
     <a class="brand" href="#about"><b>Yakov</b> Ashgar</a>
-    <ul><li><a href="#about">about</a></li><li><a href="#projects">projects</a></li><li><a href="#experience">experience</a></li><li><a href="#education">education</a></li><li><a href="#skills">skills</a></li></ul>
+    <ul><li><a href="#about">about</a></li><li><a href="#projects">projects</a></li><li><a href="#artifacts">artifacts</a></li><li><a href="#experience">experience</a></li><li><a href="#education">education</a></li><li><a href="#skills">skills</a></li><li><a href="#contact">contact</a></li></ul>
     <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
   </nav>
 </header>
@@ -294,16 +423,17 @@
   <!-- HERO -->
   <section id="about" class="hero">
     <div>
-      <div class="avail"><i></i> Information Systems · AI · University of Haifa</div>
+      <div class="avail"><i></i> <b>Available Jan 2027</b><span class="sep">·</span> 2.5–3 days/week<span class="sep">·</span> Haifa &amp; North / Hybrid</div>
       <h1><b>Yakov</b> Ashgar</h1>
       <div class="heb" lang="he" dir="rtl">יעקב אשגר</div>
-      <p class="tagline">Information Systems student, AI specialization, at the University of Haifa. <span>I turn requirements into working, tested systems</span> – and lead the people who build them.</p>
-      <p class="sub">Systems analysis, full-stack development and project leadership · former combat commander, Haruv Reconnaissance Unit.</p>
+      <p class="tagline">B.Sc. Information Systems student, AI specialization, University of Haifa. <span>I turn business needs into specs, data models and working systems</span> – and keep delivery on track.</p>
+      <p class="seek">Seeking a student role in <b>PMO</b>, <b>technology project management &amp; coordination</b> or <b>systems analysis</b>.</p>
+      <p class="sub">Former combat commander, Haruv Reconnaissance Unit · 5 IDF reserve deployments completed alongside my degree.</p>
       <div class="links">
-        <a class="btn" href="#projects">See my projects</a>
-        <a class="btn ghost" href="mailto:ykhn563@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/></svg> Email</a>
-        <a class="btn ghost" href="https://www.linkedin.com/in/yakov-ashgar-650271392"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a>
+        <a class="btn cv" href="./assets/Yakov_Ashgar_CV.pdf" download="Yakov_Ashgar_CV.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg> Download CV (PDF)</a>
         <a class="btn ghost" href="https://github.com/yakov-ashgar27"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> GitHub</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/yakov-ashgar-650271392"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a>
+        <a class="btn ghost" href="#contact" data-contact><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/></svg> Contact me</a>
       </div>
     </div>
     <div class="photo">
@@ -323,40 +453,153 @@
   <h2>about</h2>
   <div class="about-grid">
     <div>
-      <p>I'm a third-year Information Systems student specializing in Artificial Intelligence. What I enjoy most is the full path of a system: understanding the business need, translating it into requirements and a data model, and seeing it through to software that real people use – with tests that prove it works.</p>
-      <p>Before university I served as a combat soldier and commander in the Haruv Reconnaissance Unit, leading a team through intensive operational activity. I'm still on active reserve duty and have completed five significant deployments while keeping full continuity in my studies. It taught me to make decisions under pressure, prioritize hard, and learn fast on my own.</p>
+      <p>I'm a third-year B.Sc. Information Systems student specializing in Artificial Intelligence. What I do best is the full path of a system: understanding the business need, writing it down as requirements and a data model, planning the delivery, and seeing it through to software that real people use – with tests that prove it works.</p>
+      <p>Before university I served as a combat soldier and commander in the Haruv Reconnaissance Unit. I'm on active reserve duty and have completed <b>five reserve deployments</b> while keeping full continuity in my degree. That is where I learned what PMO work runs on: re-planning when conditions change, coordinating many stakeholders at once, and delivering on time under pressure.</p>
     </div>
     <div class="pillars">
-      <div class="pillar"><b>Systems analysis</b><span>Requirements, DFDs, ERDs and business rules that a team can build from.</span></div>
-      <div class="pillar"><b>Building</b><span>Python, SQL, React and TypeScript – from database to deployed app.</span></div>
-      <div class="pillar"><b>Quality</b><span>Automated tests and validation as part of the work, not after it.</span></div>
-      <div class="pillar"><b>Leadership</b><span>Leading people, managing interfaces and owning results.</span></div>
+      <div class="pillar"><b>Systems analysis</b><span>Requirements, use cases, DFDs, ERDs and BPMN that a team can build from.</span></div>
+      <div class="pillar"><b>Project coordination</b><span>Backlogs, MoSCoW priorities, sprint plans, milestones and risk registers.</span></div>
+      <div class="pillar"><b>Building</b><span>Python, SQL, React – from database to deployed app, with automated tests.</span></div>
+      <div class="pillar"><b>Leadership</b><span>Leading people, managing stakeholders and owning results under pressure.</span></div>
     </div>
   </div>
 
+  <div class="facts availbox" aria-label="Availability">
+    <div class="fact"><div class="k">Start date</div><div class="v">January 2027</div><div class="s">Current reserve deployment ends Jan 9, 2027</div></div>
+    <div class="fact"><div class="k">Scope</div><div class="v">2.5–3 days / week</div><div class="s">Alongside B.Sc. studies</div></div>
+    <div class="fact"><div class="k">Location</div><div class="v">Haifa &amp; Northern Israel</div><div class="s">On-site or hybrid</div></div>
+    <div class="fact"><div class="k">Target roles</div><div class="v">PMO · Tech PM · Systems Analysis</div><div class="s">Student positions</div></div>
+  </div>
+
   <!-- PROJECTS -->
-  <h2 id="projects">projects <span class="count">9</span></h2>
+  <h2 id="projects">projects <span class="count">10</span></h2>
+  <p class="intro">End-to-end systems where I owned the analysis as well as the build. Each card states the problem, the value, and what I delivered – with the repo and a preview of the architecture or spec.</p>
 
   <article class="pcard featured">
     <a class="media" href="fitness-tracker.html" aria-label="FitVision AI case study"><img src="https://raw.githubusercontent.com/yakov-ashgar27/fitvision-ai/main/diagrams/wireframes/screens-1-3-trainee.png" alt="FitVision AI app screens: live workout with skeleton overlay, camera setup, home" loading="lazy"></a>
     <div class="body">
-      <div class="eyebrow">Final project · featured</div>
+      <div class="eyebrow">Final project · computer vision · featured</div>
       <h3><a href="fitness-tracker.html">FitVision AI</a> <span class="badge live">Live</span></h3>
-      <div class="meta">University of Haifa · team of 4 · my role: lead full-stack developer</div>
-      <p>A web information system that sees the trainee through the phone camera, coaches exercise technique in real time, and turns every set into an analytical progress report for the trainer. Video never leaves the phone.</p>
+      <div class="meta">Real-time exercise form analysis &amp; coaching · team of 4 (Scrum) · my role: lead full-stack developer, architecture &amp; data owner</div>
+      <div class="pv">
+        <div><b>Problem</b>People train without a coach and repeat bad form; trainers can't follow trainees remotely and rely on self-reports.</div>
+        <div><b>Value</b>Live form coaching on any phone, plus set-level data that becomes trainer reports and at-risk alerts. Video never leaves the device.</div>
+      </div>
+      <div class="delivered">What I delivered</div>
       <ul>
-        <li>Designed the architecture, DFD, ERD and a normalized <b>17-table SQL Server</b> schema.</li>
-        <li>Built the <b>FastAPI</b> server with JWT and role-based access control.</li>
-        <li>Built the reports engine: trends, alerts, RTL PDF and Excel export.</li>
+        <li><b>Systems analysis &amp; spec:</b> DFD (levels 0–1), ERD, business rules and the RBAC permission model – chapter 4 of the product specification.</li>
+        <li><b>Real-time data pipeline:</b> MediaPipe pose in a Web Worker → rep state machine → only numeric set data sent to the API.</li>
+        <li><b>Business logic &amp; full stack:</b> normalized <b>17-table</b> schema (SQL Server; PostgreSQL in production), FastAPI with JWT + RBAC, reports engine with RTL PDF/Excel.</li>
       </ul>
-      <div class="tags"><span class="tag">React</span><span class="tag">MediaPipe</span><span class="tag">FastAPI</span><span class="tag">SQL Server</span><span class="tag">Redis</span><span class="tag">66 tests</span></div>
+      <div class="tags"><span class="tag m">Systems Analysis</span><span class="tag m">DFD / ERD</span><span class="tag m">Use Cases</span><span class="tag m">Scrum</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React PWA</span><span class="tag">MediaPipe</span><span class="tag">SQL</span><span class="tag">Redis</span><span class="tag">66 tests</span></div>
       <div class="links">
-        <a class="btn sm" href="fitness-tracker.html">Case study →</a>
+        <button class="btn sm" type="button" data-open="m-arch">Architecture / Spec</button>
+        <a class="btn ghost sm" href="fitness-tracker.html">Case study</a>
         <a class="btn ghost sm" href="https://fitvision-ai-naoj.onrender.com">Live demo</a>
-        <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/fitvision-ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> Code</a>
+        <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/fitvision-ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> GitHub repo</a>
       </div>
     </div>
   </article>
+
+  <article class="pcard featured">
+    <a class="media" href="https://github.com/yakov-ashgar27/guardstream" aria-label="GuardStream on GitHub"><img src="https://raw.githubusercontent.com/yakov-ashgar27/guardstream/main/docs/dashboard.jpg" alt="GuardStream SOC dashboard with live transaction verdicts" loading="lazy"></a>
+    <div class="body">
+      <div class="eyebrow">Real-time data · fraud detection &amp; monitoring</div>
+      <h3><a href="https://github.com/yakov-ashgar27/guardstream">GuardStream</a></h3>
+      <div class="meta">Solo project · streaming transaction scoring with an analyst monitoring workflow</div>
+      <div class="pv">
+        <div><b>Problem</b>Card fraud must be caught in the milliseconds before authorization – and analysts need to know <i>why</i> a transaction was flagged.</div>
+        <div><b>Value</b>Every transaction gets approve / review / block in ~14 ms with readable reasons; borderline cases reach an analyst queue with an audit trail.</div>
+      </div>
+      <div class="delivered">What I delivered</div>
+      <ul>
+        <li><b>System design:</b> DFD (levels 0–1) and ERD drawn from the code; the fraud-review workflow modeled in BPMN.</li>
+        <li><b>Monitoring workflow:</b> live SOC dashboard with detection-rate and false-positive KPIs measured against ground truth; review queue → verdict → audit record.</li>
+        <li><b>Pipeline:</b> Redis Streams consumer group, at-least-once with replay and idempotent writes; rules + Isolation Forest scoring. Flags ~98% of simulated fraud at ~1.2% false positives.</li>
+      </ul>
+      <div class="tags"><span class="tag m">DFD L0–1</span><span class="tag m">ERD</span><span class="tag m">BPMN</span><span class="tag m">KPI design</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Redis Streams</span><span class="tag">PostgreSQL</span><span class="tag">scikit-learn</span><span class="tag">React</span><span class="tag">Docker</span></div>
+      <div class="links">
+        <button class="btn sm" type="button" data-open="m-dfd">Architecture / Spec</button>
+        <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/guardstream#quick-start">Quick start</a>
+        <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/guardstream"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> GitHub repo</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="pcard featured">
+    <button class="media schema" type="button" data-open="m-smartsub" aria-label="Open the SmartSub spec preview">
+      <svg viewBox="0 0 320 200" aria-hidden="true">
+        <rect class="k-a" x="10" y="20" width="84" height="30" rx="15"/><text class="k-t" x="52" y="39" text-anchor="middle">ADD SUB</text>
+        <rect class="k-a" x="118" y="20" width="84" height="30" rx="15"/><text class="k-t" x="160" y="39" text-anchor="middle">REMIND</text>
+        <rect class="k-a" x="226" y="20" width="84" height="30" rx="15"/><text class="k-t" x="268" y="39" text-anchor="middle">DECIDE</text>
+        <path class="k-s" d="M94 35h22M202 35h22"/>
+        <rect class="k-s" x="20" y="88" width="80" height="92" rx="6"/><rect class="k-f" x="20" y="88" width="80" height="18" rx="4"/><text class="k-t" x="60" y="122" text-anchor="middle">USER</text><text class="k-t" x="60" y="140" text-anchor="middle">PAYMENT</text><text class="k-t" x="60" y="158" text-anchor="middle">METHOD</text>
+        <rect class="k-s" x="120" y="88" width="80" height="92" rx="6"/><rect class="k-f" x="120" y="88" width="80" height="18" rx="4"/><text class="k-t" x="160" y="122" text-anchor="middle">SUBSCRIPTION</text><text class="k-t" x="160" y="140" text-anchor="middle">CYCLE</text><text class="k-t" x="160" y="158" text-anchor="middle">CATEGORY</text>
+        <rect class="k-s" x="220" y="88" width="80" height="92" rx="6"/><rect class="k-f" x="220" y="88" width="80" height="18" rx="4"/><text class="k-t" x="260" y="122" text-anchor="middle">CHARGE</text><text class="k-t" x="260" y="140" text-anchor="middle">REMINDER</text>
+        <path class="k-s" d="M100 134h20M200 134h20"/>
+      </svg>
+    </button>
+    <div class="body">
+      <div class="eyebrow">Systems analysis · personal finance</div>
+      <h3>SmartSub <span class="badge wip">In progress</span></h3>
+      <div class="meta">Solo project · subscription &amp; recurring-expense tracking · spec-first: requirements → ERD → user flows → build</div>
+      <div class="pv">
+        <div><b>Problem</b>Recurring charges are spread across cards and renew silently, so people keep paying for services and trials they forgot.</div>
+        <div><b>Value</b>One view of every recurring commitment: monthly burn, upcoming renewals, and a reminder before a trial converts or a plan renews.</div>
+      </div>
+      <div class="delivered">What I'm delivering</div>
+      <ul>
+        <li><b>Requirements specification:</b> user stories prioritized with MoSCoW, each with testable acceptance criteria.</li>
+        <li><b>Database schema (ERD):</b> users, subscriptions, billing cycles, payment methods, charges and reminders.</li>
+        <li><b>User-flow modeling:</b> add subscription → renewal reminder → keep / cancel decision → spend report.</li>
+      </ul>
+      <!-- TODO(Yakov): confirm SmartSub's tech stack and swap these tech tags if needed -->
+      <div class="tags"><span class="tag m">Requirements / FRS</span><span class="tag m">ERD</span><span class="tag m">User flows</span><span class="tag m">MoSCoW</span><span class="tag">Python</span><span class="tag">SQL</span></div>
+      <div class="links">
+        <button class="btn sm" type="button" data-open="m-smartsub">Spec preview</button>
+        <!-- TODO(Yakov): replace with the SmartSub repo URL once it is public -->
+        <a class="btn ghost sm" href="https://github.com/yakov-ashgar27"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> GitHub</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- ARTIFACTS -->
+  <h2 id="artifacts">systems analysis &amp; PM artifacts</h2>
+  <p class="intro">Real deliverables from my projects, not just bullet points. Open any card for a readable preview and the link to the original document or diagram.</p>
+  <div class="agrid">
+    <article class="acard">
+      <div class="thumb"><svg viewBox="0 0 240 120" aria-hidden="true"><rect class="k-a" x="10" y="8" width="220" height="26" rx="5"/><rect class="k-s" x="10" y="47" width="220" height="26" rx="5"/><rect class="k-l" x="18" y="53" width="64" height="14" rx="3"/><rect class="k-l" x="88" y="53" width="64" height="14" rx="3"/><rect class="k-l" x="158" y="53" width="64" height="14" rx="3"/><rect class="k-s" x="10" y="86" width="105" height="26" rx="5"/><rect class="k-s" x="125" y="86" width="105" height="26" rx="5"/><text class="k-t" x="120" y="25" text-anchor="middle">PHONE · REACT PWA</text><text class="k-t" x="62" y="103" text-anchor="middle">SQL · 17 TABLES</text><text class="k-t" x="177" y="103" text-anchor="middle">REDIS · RQ</text></svg></div>
+      <div class="ab"><div class="eyebrow">Architecture · FitVision AI</div><h3>System architecture</h3><p>Layered design: on-device pose detection, FastAPI services, SQL data layer and trainer dashboard – plus the 17-table data model.</p>
+      <div class="foot"><span class="owner">My deliverable</span><button class="btn sm" type="button" data-open="m-arch">Preview</button></div></div>
+    </article>
+    <article class="acard">
+      <div class="thumb"><svg viewBox="0 0 240 120" aria-hidden="true"><rect class="k-s" x="4" y="14" width="40" height="26"/><rect class="k-a" x="62" y="10" width="46" height="34" rx="8"/><rect class="k-a" x="126" y="10" width="46" height="34" rx="8"/><rect class="k-a" x="190" y="10" width="46" height="34" rx="8"/><path class="k-s" d="M44 27h18M108 27h18M172 27h18M85 44v26M150 44v26M213 44v50"/><path class="k-s" d="M62 70h50v18H62zM127 70h50v18h-50z"/><rect class="k-a" x="126" y="92" width="46" height="24" rx="8"/><rect class="k-s" x="190" y="94" width="46" height="22"/><text class="k-t" x="85" y="31" text-anchor="middle">1.0</text><text class="k-t" x="149" y="31" text-anchor="middle">2.0</text><text class="k-t" x="213" y="31" text-anchor="middle">3.0</text><text class="k-t" x="149" y="108" text-anchor="middle">5.0</text></svg></div>
+      <div class="ab"><div class="eyebrow">DFD · GuardStream</div><h3>Data flow diagram (L0–L1)</h3><p>Five processes, five data stores and two external entities – from transaction ingest to analyst review – drawn from the code, plus the ERD.</p>
+      <div class="foot"><span class="owner">My deliverable</span><button class="btn sm" type="button" data-open="m-dfd">Preview</button></div></div>
+    </article>
+    <article class="acard">
+      <div class="thumb"><svg viewBox="0 0 240 120" aria-hidden="true"><rect class="k-s" x="2" y="4" width="236" height="112" rx="3"/><path class="k-s" d="M20 4v112M20 60h218"/><circle cx="36" cy="32" r="8" fill="none" stroke="#16a34a" stroke-width="2"/><rect class="k-a" x="54" y="22" width="40" height="20" rx="4"/><path class="k-a" d="M122 22l10 10-10 10-10-10z"/><rect class="k-a" x="148" y="10" width="36" height="16" rx="4"/><rect class="k-a" x="148" y="38" width="36" height="16" rx="4"/><rect class="k-a" x="104" y="78" width="44" height="20" rx="4"/><path class="k-a" d="M178 78l10 10-10 10-10-10z"/><circle cx="220" cy="32" r="8" fill="none" stroke="#dc2626" stroke-width="3"/><path class="k-s" d="M44 32h10M94 32h18M132 32h16M122 42v46h-18M148 88h20M188 88h20v-48"/></svg></div>
+      <div class="ab"><div class="eyebrow">BPMN 2.0 · GuardStream</div><h3>Fraud-review process</h3><p>Swimlanes for the scoring engine and the fraud analyst: risk-based gateway, review queue, verdict and audit record.</p>
+      <div class="foot"><span class="owner">Modeled from my code</span><button class="btn sm" type="button" data-open="m-bpmn">Preview</button></div></div>
+    </article>
+    <article class="acard">
+      <div class="thumb"><svg viewBox="0 0 240 120" aria-hidden="true"><rect class="k-s" x="10" y="6" width="220" height="108" rx="6"/><rect class="k-f" x="10" y="6" width="220" height="18" rx="5"/><g class="k-l"><rect x="20" y="34" width="30" height="8" rx="2"/><rect x="58" y="34" width="110" height="8" rx="2"/><rect x="20" y="52" width="30" height="8" rx="2"/><rect x="58" y="52" width="90" height="8" rx="2"/><rect x="20" y="70" width="30" height="8" rx="2"/><rect x="58" y="70" width="120" height="8" rx="2"/><rect x="20" y="88" width="30" height="8" rx="2"/><rect x="58" y="88" width="80" height="8" rx="2"/></g><g class="k-a"><rect x="190" y="32" width="30" height="12" rx="3"/><rect x="190" y="50" width="30" height="12" rx="3"/><rect x="190" y="68" width="30" height="12" rx="3"/><rect x="190" y="86" width="30" height="12" rx="3"/></g></svg></div>
+      <div class="ab"><div class="eyebrow">FRS · FitVision AI</div><h3>Requirements specification</h3><p>20 user stories prioritized with MoSCoW, acceptance criteria, and 14 non-functional requirements with measurable targets.</p>
+      <div class="foot"><span class="owner team">Team spec · I wrote ch. 4</span><button class="btn sm" type="button" data-open="m-frs">Preview</button></div></div>
+    </article>
+    <article class="acard">
+      <div class="thumb"><svg viewBox="0 0 240 120" aria-hidden="true"><g class="k-a"><rect x="10" y="10" width="28" height="9" rx="4.5"/><rect x="36" y="24" width="28" height="9" rx="4.5"/><rect x="62" y="38" width="28" height="9" rx="4.5"/><rect x="88" y="52" width="28" height="9" rx="4.5"/><rect x="150" y="66" width="28" height="9" rx="4.5"/><rect x="176" y="80" width="28" height="9" rx="4.5"/><rect x="202" y="94" width="28" height="9" rx="4.5"/></g><rect class="k-l" x="120" y="6" width="26" height="108" rx="3"/><g class="k-f"><path d="M100 104l5 5-5 5-5-5z"/><path d="M60 104l5 5-5 5-5-5z"/><path d="M190 104l5 5-5 5-5-5z"/></g></svg></div>
+      <div class="ab"><div class="eyebrow">Roadmap · FitVision AI</div><h3>Sprint plan &amp; milestones</h3><p>10 two-week Scrum sprints over two semesters, 113 story points, and 10 tracked milestones from proposal to pilot.</p>
+      <div class="foot"><span class="owner team">Team plan · 4-person Scrum</span><button class="btn sm" type="button" data-open="m-road">Preview</button></div></div>
+    </article>
+    <article class="acard">
+      <div class="thumb"><svg viewBox="0 0 240 120" aria-hidden="true"><g><rect x="60" y="6" width="22" height="20" rx="3" fill="rgba(245,158,11,.3)"/><rect x="86" y="6" width="22" height="20" rx="3" fill="rgba(220,38,38,.3)"/><rect x="112" y="6" width="22" height="20" rx="3" fill="rgba(220,38,38,.3)"/><rect x="60" y="30" width="22" height="20" rx="3" fill="rgba(34,197,94,.25)"/><rect x="86" y="30" width="22" height="20" rx="3" fill="rgba(245,158,11,.3)"/><rect x="112" y="30" width="22" height="20" rx="3" fill="rgba(220,38,38,.3)"/><rect x="60" y="54" width="22" height="20" rx="3" fill="rgba(34,197,94,.25)"/><rect x="86" y="54" width="22" height="20" rx="3" fill="rgba(34,197,94,.25)"/><rect x="112" y="54" width="22" height="20" rx="3" fill="rgba(245,158,11,.3)"/></g><g class="k-l"><rect x="150" y="10" width="80" height="8" rx="2"/><rect x="150" y="28" width="64" height="8" rx="2"/><rect x="150" y="46" width="72" height="8" rx="2"/><rect x="150" y="64" width="56" height="8" rx="2"/></g><text class="k-t" x="97" y="100" text-anchor="middle">P × I</text></svg></div>
+      <div class="ab"><div class="eyebrow">Risk register · FitVision AI</div><h3>Risk management</h3><p>8 risks scored probability × impact, with mitigation, contingency and an owner for each – reviewed every sprint retro.</p>
+      <div class="foot"><span class="owner team">Team plan · 4-person Scrum</span><button class="btn sm" type="button" data-open="m-risk">Preview</button></div></div>
+    </article>
+  </div>
+
+  <h3 class="sub-h">more projects</h3>
 
   <article class="pcard featured">
     <a class="media" href="yakov-llm.html" aria-label="yakov.LLM case study"><img src="https://raw.githubusercontent.com/yakov-ashgar27/yakov.LLM/main/docs/screenshot-source.png" alt="yakov.LLM: a chat answer whose citation opens the exact lines of Bomberman's BFS code" loading="lazy"></a>
@@ -441,7 +684,7 @@
     </div>
   </article>
 
-  <div class="grid2">
+  <div class="grid3">
     <article class="pcard">
       <a class="media" href="https://github.com/yakov-ashgar27/wifi-doctor" aria-label="WiFi-Doctor on GitHub"><img src="https://raw.githubusercontent.com/yakov-ashgar27/wifi-doctor/main/docs/dashboard.png" alt="WiFi-Doctor dashboard diagnosing bufferbloat with 95% confidence" loading="lazy"></a>
       <div class="body">
@@ -460,26 +703,6 @@
       </div>
     </article>
 
-    <article class="pcard">
-      <a class="media" href="https://github.com/yakov-ashgar27/guardstream" aria-label="GuardStream on GitHub"><img src="https://raw.githubusercontent.com/yakov-ashgar27/guardstream/main/docs/dashboard.jpg" alt="GuardStream SOC dashboard with live transaction verdicts" loading="lazy"></a>
-      <div class="body">
-        <div class="eyebrow">Real-time data · fraud detection</div>
-        <h3><a href="https://github.com/yakov-ashgar27/guardstream">GuardStream</a></h3>
-        <div class="meta">FastAPI · Redis Streams · PostgreSQL · scikit-learn · React</div>
-        <p>Scores every card transaction as it arrives – approve, review or block – with business rules plus an Isolation Forest, and a live dashboard for analysts.</p>
-        <ul>
-          <li>Flags ~98% of simulated fraud with ~1.2% false positives, in ~14 ms per decision.</li>
-          <li>At-least-once streaming with replay and idempotent writes; one Docker command to run.</li>
-        </ul>
-        <div class="links">
-          <a class="btn sm" href="https://github.com/yakov-ashgar27/guardstream#quick-start">Quick start</a>
-          <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/guardstream"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> Code</a>
-        </div>
-      </div>
-    </article>
-  </div>
-
-  <div class="grid2">
     <article class="pcard">
       <a class="media" href="the-map-lies.html" aria-label="The Map Lies case study"><img src="https://raw.githubusercontent.com/yakov-ashgar27/the-map-lies/main/docs/screenshot.png" alt="The Map Lies gameplay: dark dungeon lit by a lantern, with a minimap" loading="lazy"></a>
       <div class="body">
@@ -526,8 +749,8 @@
       <h3>Combat Soldier &amp; Commander <span class="badge">Active reserve</span></h3>
       <div class="where">Israel Defense Forces</div>
       <ul>
-        <li>Completed 5 significant reserve deployments while maintaining full continuity of academic studies.</li>
-        <li>Handled unexpected changes with cognitive flexibility, fast self-directed learning and strict time management under pressure.</li>
+        <li>Completed 5 significant reserve deployments while maintaining full continuity of academic studies; current deployment runs through January 9, 2027.</li>
+        <li>Re-planned around sudden call-ups: handed over and picked up work on schedule, prioritizing hard and managing time under pressure.</li>
       </ul>
     </div>
   </div>
@@ -577,16 +800,337 @@
 
   <section class="contact" id="contact">
     <h2>get in touch</h2>
-    <p>Questions about a project, the code or the way it was built? I'm always happy to talk about it.</p>
+    <p>Hiring for a <b>PMO</b>, <b>technology project coordination</b> or <b>systems analysis</b> student role? I'm available from <b>January 2027</b>, 2.5–3 days a week, in Haifa &amp; Northern Israel or hybrid.</p>
     <div class="links center">
-      <a class="btn" href="mailto:ykhn563@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/></svg> Email me</a>
+      <a class="btn" href="mailto:ykhn563@gmail.com?subject=Student%20position%20%E2%80%93%20Yakov%20Ashgar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/></svg> Email me</a>
+      <a class="btn ghost" href="./assets/Yakov_Ashgar_CV.pdf" download="Yakov_Ashgar_CV.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg> Download CV</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/yakov-ashgar-650271392"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a>
       <a class="btn ghost" href="https://github.com/yakov-ashgar27"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> GitHub</a>
     </div>
   </section>
+
+  <!-- ===== SPEC / ARTIFACT PREVIEW MODALS ===== -->
+  <dialog class="spec" id="m-arch" aria-labelledby="m-arch-t">
+    <div class="spec-head"><div><div class="eyebrow">Architecture · FitVision AI · my deliverable</div><h3 id="m-arch-t">System architecture &amp; data model</h3></div><button class="spec-close" type="button" aria-label="Close" data-close>×</button></div>
+    <div class="spec-body">
+      <p>Heavy processing runs on the trainee's phone; the server only receives numeric set data. One decision solved privacy, bandwidth and server cost together.</p>
+      <div class="arch" role="img" aria-label="Trainee phone runs pose detection and the technique engine, sends set data to a FastAPI server backed by SQL and Redis; trainers use a web dashboard">
+        <div class="layer ui"><div class="layer-name">Trainee phone<br><small>React PWA</small></div><div class="boxes">
+          <div class="box"><b>MediaPipe Pose</b><span>33 landmarks per frame, in a Web Worker</span></div>
+          <div class="box"><b>Technique engine</b><span>joint angles, rep state machine, rule checks</span></div>
+          <div class="box"><b>Live coach</b><span>skeleton overlay, counter, voice cues</span></div></div></div>
+        <div class="flow"><span class="arrow">↓</span> HTTPS · set data as JSON only – no video</div>
+        <div class="layer logic"><div class="layer-name">Server<br><small>Python · FastAPI</small></div><div class="boxes">
+          <div class="box wide"><b>API gateway</b><span>JWT authentication and an RBAC check on every request</span></div>
+          <div class="box"><b>Core services</b><span>users, plans, sessions, sets, reps, errors</span></div>
+          <div class="box"><b>Reports engine</b><span>trends, PDF &amp; Excel in the background</span></div>
+          <div class="box"><b>Alerts engine</b><span>daily job, at-risk alerts to the trainer</span></div></div></div>
+        <div class="flow"><span class="arrow">↓</span> SQLAlchemy · cache &amp; queue · email</div>
+        <div class="layer data"><div class="layer-name">Data &amp; services</div><div class="boxes">
+          <div class="box"><b>SQL Server / PostgreSQL</b><span>17 tables, numeric data only</span></div>
+          <div class="box"><b>Redis + RQ</b><span>cache and background job queue</span></div>
+          <div class="box"><b>Email</b><span>reports and reminders</span></div></div></div>
+        <div class="flow"><span class="arrow">↑</span> HTTPS · REST</div>
+        <div class="layer ui"><div class="layer-name">Trainer browser</div><div class="boxes"><div class="box wide"><b>Dashboard &amp; reports</b><span>trends, alerts, notes, PDF / Excel export</span></div></div></div>
+      </div>
+      <h4>Data model – 17 normalized tables in 5 groups</h4>
+      <div class="erd">
+        <div class="entity"><div class="t">People &amp; access</div><ul><li>Users</li><li>TraineeProfiles</li><li>TrainerProfiles</li><li>TrainerTraineeAssignments</li><li>AuditLog</li></ul></div>
+        <div class="entity"><div class="t">Plans</div><ul><li>Goals</li><li>WorkoutPlans</li><li>PlanExercises</li></ul></div>
+        <div class="entity"><div class="t">Exercise catalog</div><ul><li>Exercises</li><li>TechniqueRules</li></ul></div>
+        <div class="entity core"><div class="t">Workout data</div><ul><li class="pk">WorkoutSessions</li><li class="pk">↳ ExerciseSets</li><li class="pk">&nbsp;&nbsp;↳ Repetitions</li><li class="pk">&nbsp;&nbsp;&nbsp;&nbsp;↳ FormErrorEvents</li></ul></div>
+        <div class="entity"><div class="t">Reporting</div><ul><li>Reports</li><li>TrainerNotes</li><li>ReportDeliveries</li></ul></div>
+      </div>
+      <h4>Design decisions</h4>
+      <ul class="plain">
+        <li><b>Rules as data:</b> technique thresholds live in <code>TechniqueRules</code>, so recalibration after the field test shipped as a migration, not a code release.</li>
+        <li><b>Event-level granularity:</b> session → set → rep → form-error event is what makes trainer trends and at-risk alerts possible.</li>
+        <li><b>Async where it's slow:</b> RTL PDF generation runs in a Redis queue so the API stays under its 1-second target.</li>
+      </ul>
+      <div class="spec-foot">
+        <a class="btn sm" href="fitness-tracker.html">Full case study →</a>
+        <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/fitvision-ai/blob/main/diagrams/figures/fig-4.1-architecture.png">Original diagram (HE)</a>
+        <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/fitvision-ai/blob/main/diagrams/figures/fig-4.3-dfd-level1.png">DFD level 1 (HE)</a>
+        <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/fitvision-ai/blob/main/diagrams/figures/fig-4.4-erd-core.png">ERD (HE)</a>
+        <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/fitvision-ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> GitHub repo</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="spec" id="m-dfd" aria-labelledby="m-dfd-t">
+    <div class="spec-head"><div><div class="eyebrow">DFD · ERD · GuardStream · my deliverable</div><h3 id="m-dfd-t">Data flow diagram (level 1) &amp; data model</h3></div><button class="spec-close" type="button" aria-label="Close" data-close>×</button></div>
+    <div class="spec-body">
+      <p><b>Level 0 (context):</b> one system, two external entities. The transaction source sends card transactions; the fraud analyst receives live decisions, KPIs and a review queue, and sends back verdicts and notes.</p>
+      <h4>Level 1 – Gane-Sarson notation</h4>
+      <div class="diagram">
+        <svg viewBox="0 0 930 340" role="img" aria-label="DFD level 1: simulator to ingest, build features, score risk, persist and broadcast; review alert process with the fraud analyst; five data stores">
+          <defs><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-arrow"/></marker></defs>
+          <!-- external entities -->
+          <rect class="d-box" x="10" y="30" width="125" height="56"/><text class="d-t" x="72" y="54" text-anchor="middle">Transaction</text><text class="d-t" x="72" y="70" text-anchor="middle">source</text>
+          <rect class="d-box" x="745" y="270" width="140" height="56"/><text class="d-t" x="815" y="302" text-anchor="middle">Fraud analyst</text>
+          <!-- processes -->
+          <rect class="d-proc" x="185" y="30" width="130" height="56" rx="10"/><text class="d-id" x="250" y="47" text-anchor="middle">1.0</text><text class="d-t" x="250" y="68" text-anchor="middle">Ingest transaction</text>
+          <rect class="d-proc" x="370" y="30" width="130" height="56" rx="10"/><text class="d-id" x="435" y="47" text-anchor="middle">2.0</text><text class="d-t" x="435" y="68" text-anchor="middle">Build features</text>
+          <rect class="d-proc" x="555" y="30" width="135" height="56" rx="10"/><text class="d-id" x="622" y="47" text-anchor="middle">3.0</text><text class="d-t" x="622" y="65" text-anchor="middle">Score risk</text><text class="d-s" x="622" y="79" text-anchor="middle">rules + Isolation Forest</text>
+          <rect class="d-proc" x="745" y="30" width="140" height="56" rx="10"/><text class="d-id" x="815" y="47" text-anchor="middle">4.0</text><text class="d-t" x="815" y="68" text-anchor="middle">Persist &amp; broadcast</text>
+          <rect class="d-proc" x="470" y="270" width="140" height="56" rx="10"/><text class="d-id" x="540" y="287" text-anchor="middle">5.0</text><text class="d-t" x="540" y="308" text-anchor="middle">Review alert</text>
+          <!-- stores -->
+          <g><rect class="d-store" x="185" y="160" width="150" height="34"/><path class="d-line" d="M215 160v34"/><text class="d-id" x="200" y="181" text-anchor="middle">D1</text><text class="d-t" x="275" y="181" text-anchor="middle">Redis Stream</text></g>
+          <g><rect class="d-store" x="360" y="160" width="150" height="34"/><path class="d-line" d="M390 160v34"/><text class="d-id" x="375" y="181" text-anchor="middle">D2</text><text class="d-s" x="450" y="181" text-anchor="middle">velocity · last location</text></g>
+          <g><rect class="d-store" x="535" y="160" width="150" height="34"/><path class="d-line" d="M565 160v34"/><text class="d-id" x="550" y="181" text-anchor="middle">D3</text><text class="d-s" x="625" y="181" text-anchor="middle">cardholder profiles</text></g>
+          <g><rect class="d-store" x="745" y="160" width="140" height="34"/><path class="d-line" d="M775 160v34"/><text class="d-id" x="760" y="181" text-anchor="middle">D4</text><text class="d-t" x="830" y="181" text-anchor="middle">transactions</text></g>
+          <g><rect class="d-store" x="185" y="281" width="150" height="34"/><path class="d-line" d="M215 281v34"/><text class="d-id" x="200" y="302" text-anchor="middle">D5</text><text class="d-t" x="275" y="302" text-anchor="middle">alert_audits</text></g>
+          <!-- flows -->
+          <path class="d-line" d="M135 58H183" marker-end="url(#ah1)"/><text class="d-s" x="159" y="22" text-anchor="middle">transaction</text>
+          <path class="d-line" d="M315 58H368" marker-end="url(#ah1)"/>
+          <path class="d-line" d="M235 86V158" marker-end="url(#ah1)"/><text class="d-s" x="214" y="126" text-anchor="end">XADD</text>
+          <path class="d-line" d="M300 160L395 88" marker-end="url(#ah1)"/><text class="d-s" x="314" y="148" text-anchor="end">XREADGROUP</text>
+          <path class="d-line" d="M445 88V158" marker-start="url(#ah1)" marker-end="url(#ah1)"/><text class="d-s" x="452" y="126">windows r/w</text>
+          <path class="d-line" d="M575 160L490 88" marker-end="url(#ah1)"/><text class="d-s" x="545" y="118">profile</text>
+          <path class="d-line" d="M500 58H553" marker-end="url(#ah1)"/><text class="d-s" x="527" y="22" text-anchor="middle">features</text>
+          <path class="d-line" d="M690 58H743" marker-end="url(#ah1)"/><text class="d-s" x="716" y="22" text-anchor="middle">score · reasons</text>
+          <path class="d-line" d="M815 86V158" marker-end="url(#ah1)"/><text class="d-s" x="808" y="126" text-anchor="end">idempotent upsert</text>
+          <path class="d-line" d="M885 58H915V298H887" marker-end="url(#ah1)"/><text class="d-s" x="926" y="178" text-anchor="middle" transform="rotate(-90 926 178)">live decisions + KPIs (WebSocket)</text>
+          <path class="d-line" d="M765 196L590 268" marker-start="url(#ah1)" marker-end="url(#ah1)"/><text class="d-s" x="690" y="246" text-anchor="middle" transform="rotate(-22 690 246)">review queue / final decision</text>
+          <path class="d-line" d="M610 290H743" marker-end="url(#ah1)"/><text class="d-s" x="676" y="284" text-anchor="middle">case + context</text>
+          <path class="d-line" d="M745 312H612" marker-end="url(#ah1)"/><text class="d-s" x="676" y="326" text-anchor="middle">verdict + notes</text>
+          <path class="d-line" d="M470 298H337" marker-end="url(#ah1)"/><text class="d-s" x="403" y="291" text-anchor="middle">audit record</text>
+        </svg>
+      </div>
+      <h4>ERD – PostgreSQL</h4>
+      <div class="two">
+        <div class="entity core"><div class="t">transactions</div><ul><li class="pk">id (PK, UUID)</li><li>card_id · card_tier · amount · currency</li><li>merchant · city · country · lat/lon</li><li>rule_score · ml_score · decision</li><li>triggered_reasons (jsonb) · processing_ms</li><li>review_status · final_decision · reviewed_by</li></ul></div>
+        <div class="entity"><div class="t">alert_audits</div><ul><li class="pk">id (PK)</li><li>transaction_id (FK → transactions, cascade)</li><li>action · previous_decision · new_decision</li><li>analyst · notes · created_at</li></ul></div>
+      </div>
+      <p class="note">Relationship: one transaction → zero or many audit records. Ground-truth labels are stored for KPI measurement and are never read by the engine.</p>
+      <div class="spec-foot">
+        <a class="btn sm" href="https://github.com/yakov-ashgar27/guardstream/blob/main/docs/DIAGRAMS.md">Diagrams in the repo →</a>
+        <button class="btn ghost sm" type="button" data-open="m-bpmn">BPMN process</button>
+        <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/guardstream"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> GitHub repo</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="spec" id="m-bpmn" aria-labelledby="m-bpmn-t">
+    <div class="spec-head"><div><div class="eyebrow">BPMN 2.0 · GuardStream · modeled from my code</div><h3 id="m-bpmn-t">Fraud-review business process</h3></div><button class="spec-close" type="button" aria-label="Close" data-close>×</button></div>
+    <div class="spec-body">
+      <p>How a card transaction moves from authorization request to a closed case. The exclusive gateway uses the same thresholds as the scoring engine.</p>
+      <div class="diagram">
+        <svg viewBox="0 0 920 330" role="img" aria-label="BPMN pool with two lanes: scoring engine and fraud analyst">
+          <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-arrow"/></marker></defs>
+          <rect class="d-lane" x="2" y="2" width="916" height="326"/><path class="d-lane" d="M30 2V328M58 2V328M30 166H918"/>
+          <text class="d-t" transform="rotate(-90 18 165)" x="18" y="169" text-anchor="middle">GuardStream fraud review</text>
+          <text class="d-s" transform="rotate(-90 45 84)" x="45" y="88" text-anchor="middle">Scoring engine</text>
+          <text class="d-s" transform="rotate(-90 45 247)" x="45" y="251" text-anchor="middle">Fraud analyst (SOC)</text>
+          <!-- lane 1 -->
+          <circle class="d-ev" cx="88" cy="84" r="14"/><text class="d-s" x="88" y="118" text-anchor="middle">Transaction</text><text class="d-s" x="88" y="131" text-anchor="middle">received</text>
+          <rect class="d-proc" x="122" y="62" width="104" height="44" rx="8"/><text class="d-t" x="174" y="82" text-anchor="middle">Build features</text><text class="d-s" x="174" y="97" text-anchor="middle">Redis windows</text>
+          <rect class="d-proc" x="246" y="62" width="104" height="44" rx="8"/><text class="d-t" x="298" y="82" text-anchor="middle">Score risk</text><text class="d-s" x="298" y="97" text-anchor="middle">rules + ML · 0–100</text>
+          <rect class="d-proc" x="370" y="62" width="110" height="44" rx="8"/><text class="d-t" x="425" y="82" text-anchor="middle">Persist &amp;</text><text class="d-t" x="425" y="97" text-anchor="middle">broadcast</text>
+          <path class="d-gw" d="M540 62L562 84L540 106L518 84z"/><path d="M533 77l14 14M547 77l-14 14" stroke="var(--accent)" stroke-width="2"/><text class="d-s" x="532" y="126" text-anchor="end">Risk score?</text>
+          <circle class="d-end" cx="660" cy="26" r="13"/><text class="d-s" x="680" y="30">Approved</text>
+          <circle class="d-end" cx="660" cy="84" r="13"/><text class="d-s" x="680" y="88">Auto-blocked</text>
+          <rect class="d-proc" x="740" y="102" width="116" height="48" rx="8"/><text class="d-t" x="798" y="122" text-anchor="middle">Update decision</text><text class="d-t" x="798" y="138" text-anchor="middle">+ audit record</text>
+          <circle class="d-end" cx="890" cy="126" r="13"/><text class="d-s" x="890" y="155" text-anchor="middle">Case closed</text>
+          <!-- lane 2 -->
+          <rect class="d-proc" x="600" y="222" width="120" height="50" rx="8"/><text class="d-t" x="660" y="243" text-anchor="middle">Review case</text><text class="d-s" x="660" y="259" text-anchor="middle">reasons + full context</text>
+          <!-- flows -->
+          <path class="d-line" d="M102 84H120" marker-end="url(#ah2)"/>
+          <path class="d-line" d="M226 84H244" marker-end="url(#ah2)"/>
+          <path class="d-line" d="M350 84H368" marker-end="url(#ah2)"/>
+          <path class="d-line" d="M480 84H516" marker-end="url(#ah2)"/>
+          <path class="d-line" d="M540 62V26H645" marker-end="url(#ah2)"/><text class="d-s" x="592" y="20" text-anchor="middle">0–39 approve</text>
+          <path class="d-line" d="M562 84H645" marker-end="url(#ah2)"/><text class="d-s" x="604" y="78" text-anchor="middle">75–100 block</text>
+          <path class="d-line" d="M540 106V247H598" marker-end="url(#ah2)"/><text class="d-s" x="548" y="200">40–74 review</text>
+          <path class="d-line" d="M720 247H798V152" marker-end="url(#ah2)"/><text class="d-s" x="806" y="210">verdict + notes</text><text class="d-s" x="806" y="223">(approve / block)</text>
+          <path class="d-line" d="M856 126H875" marker-end="url(#ah2)"/>
+        </svg>
+      </div>
+      <h4>Process KPIs (measured on the running system)</h4>
+      <div class="mini-stats">
+        <div><b>~14 ms</b><span>average decision latency (budget: 50 ms)</span></div>
+        <div><b>~98%</b><span>simulated fraud flagged</span></div>
+        <div><b>~1.2%</b><span>false-positive rate on normal traffic</span></div>
+        <div><b>10 + 16</b><span>auto-blocks + review cases within 10 s of one fraud burst</span></div>
+      </div>
+      <div class="spec-foot">
+        <button class="btn sm" type="button" data-open="m-dfd">DFD &amp; ERD</button>
+        <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/guardstream#hybrid-scoring-logic">Scoring logic in the repo</a>
+        <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/guardstream"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> GitHub repo</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="spec" id="m-frs" aria-labelledby="m-frs-t">
+    <div class="spec-head"><div><div class="eyebrow">FRS · FitVision AI · team spec (4 students)</div><h3 id="m-frs-t">Requirements specification – structure &amp; samples</h3></div><button class="spec-close" type="button" aria-label="Close" data-close>×</button></div>
+    <div class="spec-body">
+      <div class="mini-stats">
+        <div><b>20</b><span>user stories, each with acceptance criteria</span></div>
+        <div><b>13</b><span>prioritized "Must" (MoSCoW) – the MVP scope</span></div>
+        <div><b>14</b><span>non-functional requirements, all measurable</span></div>
+        <div><b>3</b><span>fully detailed use-case scenarios</span></div>
+      </div>
+      <h4>Document structure (highlighted: chapter I authored)</h4>
+      <ol class="outline">
+        <li>Introduction &amp; measurable goals</li><li>Current-state &amp; competitor review</li><li>Requirements analysis – stakeholders, user stories, NFRs, use cases</li><li class="mine">Analysis &amp; design – architecture, DFD, ERD, business rules, permissions</li><li>User interface – wireframes &amp; navigation</li><li>Technologies &amp; tooling</li><li>Work plan &amp; project management</li><li>Risk management</li><li>Test plan &amp; acceptance</li><li>Status &amp; next steps</li><li>Bibliography</li><li>Appendices</li>
+      </ol>
+      <h4>Sample user stories</h4>
+      <div class="table">
+        <div class="tr2 c4 th"><div>ID</div><div>User story</div><div>Priority</div><div>Acceptance criteria</div></div>
+        <div class="tr2 c4"><div>US-05</div><div>As a trainee, I want the system to count my reps, so I can focus on the exercise.</div><div><span class="moscow">Must</span></div><div>≥ 95% accuracy vs. manual count; counter updates within 300 ms; partial reps flagged.</div></div>
+        <div class="tr2 c4"><div>US-10</div><div>As a trainer, I want a dashboard of all my trainees, so I know whom to contact first.</div><div><span class="moscow">Must</span></div><div>Last workout, average score and trend per trainee; sort &amp; filter; loads in 2 s for 50 trainees.</div></div>
+        <div class="tr2 c4"><div>US-12</div><div>As a trainer, I want an automatic report for every workout, so I know what actually happened.</div><div><span class="moscow">Must</span></div><div>Ready within 10 s of the session; reps, score, errors per set and trend; visible to the assigned trainer only.</div></div>
+        <div class="tr2 c4"><div>US-19</div><div>As an admin, I want to manage exercises and technique rules, so the catalog grows without development.</div><div><span class="moscow">Must</span></div><div>Joint, 3 landmarks, angle range and cue per rule; a new rule is live next workout with no code change.</div></div>
+        <div class="tr2 c4"><div>US-16</div><div>As a trainer, I want alerts on at-risk trainees, so I can step in before injury or drop-out.</div><div><span class="moscow should">Should</span></div><div>Same error in 3 sessions in a row, a score drop &gt; 5%, or &gt; 5 days inactive.</div></div>
+      </div>
+      <h4>Sample non-functional requirements</h4>
+      <div class="table">
+        <div class="tr2 c3 th"><div>ID · category</div><div>Requirement</div><div>Measurable target</div></div>
+        <div class="tr2 c3"><div>NFR-01 · Performance</div><div>Latency from a form error to on-screen feedback</div><div>≤ 300 ms</div></div>
+        <div class="tr2 c3"><div>NFR-04 · Performance</div><div>API response time</div><div>95% of requests within 1 s</div></div>
+        <div class="tr2 c3"><div>NFR-06 · Security</div><div>Server-side authorization on every request</div><div>Role + trainer assignment checked; JWT valid ≤ 60 min</div></div>
+        <div class="tr2 c3"><div>NFR-07 · Privacy</div><div>Video processed on the client only</div><div>0 video frames sent to or stored on the server</div></div>
+        <div class="tr2 c3"><div>NFR-12 · Reliability</div><div>No data loss when the network drops</div><div>Set data stored on device, synced on reconnect</div></div>
+      </div>
+      <div class="spec-foot">
+        <a class="btn sm" href="https://github.com/yakov-ashgar27/fitvision-ai/blob/main/docs/FitVision-AI-%D7%9E%D7%A1%D7%9E%D7%9A-%D7%90%D7%A4%D7%99%D7%95%D7%9F.pdf">Full spec PDF (HE) →</a>
+        <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/fitvision-ai/blob/main/diagrams/figures/fig-3.1-use-case.png">Use-case diagram (HE)</a>
+        <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/fitvision-ai/tree/main/docs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> Spec chapters</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="spec" id="m-road" aria-labelledby="m-road-t">
+    <div class="spec-head"><div><div class="eyebrow">Roadmap · FitVision AI · team plan (4-person Scrum)</div><h3 id="m-road-t">Sprint plan &amp; milestone tracking</h3></div><button class="spec-close" type="button" aria-label="Close" data-close>×</button></div>
+    <div class="spec-body">
+      <div class="mini-stats">
+        <div><b>10</b><span>two-week sprints across two semesters</span></div>
+        <div><b>113</b><span>story points: 87 for user stories, 26 for infrastructure</span></div>
+        <div><b>7</b><span>epics, plus 5 infrastructure tasks</span></div>
+        <div><b>20–25</b><span>SP per sprint planned velocity, recalibrated after S6</span></div>
+      </div>
+      <h4>Schedule</h4>
+      <div class="gantt" role="img" aria-label="Gantt chart: sprints 1 to 5 from November to early January, an exam break, sprints 6 to 10 from March to early June, with milestones">
+        <div class="g-row g-head"><div class="lbl"></div><div class="g-track"><span style="left:0%">Nov</span><span style="left:13.2%">Dec</span><span style="left:26.4%">Jan</span><span style="left:39.6%">Feb</span><span style="left:51.9%">Mar</span><span style="left:65.1%">Apr</span><span style="left:77.9%">May</span><span style="left:91.1%">Jun</span></div></div>
+        <div class="g-row"><div class="lbl"><b>S1</b><span>Initiation &amp; scope</span></div><div class="g-track"><i class="g-gap" style="left:32.3%;width:20.9%"></i><i class="g-bar" style="left:0%;width:6%"></i></div></div>
+        <div class="g-row"><div class="lbl"><b>S2</b><span>Research &amp; requirements</span></div><div class="g-track"><i class="g-gap" style="left:32.3%;width:20.9%"></i><i class="g-bar" style="left:6%;width:6%"></i></div></div>
+        <div class="g-row"><div class="lbl"><b>S3</b><span>Design &amp; proposal</span></div><div class="g-track"><i class="g-gap" style="left:32.3%;width:20.9%"></i><i class="g-bar" style="left:11.9%;width:6%"></i></div></div>
+        <div class="g-row"><div class="lbl"><b>S4</b><span>PoC &amp; interface design</span></div><div class="g-track"><i class="g-gap" style="left:32.3%;width:20.9%"></i><i class="g-bar" style="left:17.9%;width:6%"></i></div></div>
+        <div class="g-row"><div class="lbl"><b>S5</b><span>Complete specification</span></div><div class="g-track"><i class="g-gap" style="left:32.3%;width:20.9%"></i><i class="g-bar" style="left:23.8%;width:6%"></i></div></div>
+        <div class="g-row"><div class="lbl"><b>S6</b><span>Infrastructure, DB &amp; API</span></div><div class="g-track"><i class="g-gap" style="left:32.3%;width:20.9%"></i><i class="g-bar" style="left:53.6%;width:6%"></i></div></div>
+        <div class="g-row"><div class="lbl"><b>S7</b><span>Plans &amp; exercises</span></div><div class="g-track"><i class="g-gap" style="left:32.3%;width:20.9%"></i><i class="g-bar" style="left:59.6%;width:6%"></i></div></div>
+        <div class="g-row"><div class="lbl"><b>S8</b><span>Workout engine &amp; reports</span></div><div class="g-track"><i class="g-gap" style="left:32.3%;width:20.9%"></i><i class="g-bar" style="left:74.5%;width:6%"></i></div></div>
+        <div class="g-row"><div class="lbl"><b>S9</b><span>Dashboard &amp; accuracy tests</span></div><div class="g-track"><i class="g-gap" style="left:32.3%;width:20.9%"></i><i class="g-bar" style="left:80.4%;width:6%"></i></div></div>
+        <div class="g-row"><div class="lbl"><b>S10</b><span>Pilot &amp; completion</span></div><div class="g-track"><i class="g-gap" style="left:32.3%;width:20.9%"></i><i class="g-bar" style="left:86.4%;width:6%"></i></div></div>
+        <div class="g-row"><div class="lbl"><b>◆</b><span>Milestones</span></div><div class="g-track"><i class="g-ms" style="left:10.6%"></i><i class="g-ms" style="left:22.6%"></i><i class="g-ms" style="left:28.5%"></i><i class="g-ms key" style="left:37.4%"></i><i class="g-ms" style="left:55.3%"></i><i class="g-ms" style="left:80%"></i><i class="g-ms" style="left:86%"></i><i class="g-ms" style="left:91.9%"></i><i class="g-ms" style="left:94%"></i><i class="g-ms" style="left:99%"></i></div></div>
+      </div>
+      <p class="note">Shaded band: exam period, no sprints planned.</p>
+      <ul class="ms-list">
+        <li><b>25/11</b>Formal proposal submitted</li><li><b>23/12</b>Client organization signed</li><li><b>06/01</b>PoC demo</li><li><b>27/01</b><strong>Specification submitted</strong></li><li><b>09/03</b>Mid-project survey</li><li><b>06/05</b>End-to-end integration</li><li><b>20/05</b>MVP &amp; accuracy tests</li><li><b>03/06</b>Pilot complete</li><li><b>08/06</b>Deployment wrap-up</li><li><b>20/06</b>Project conference (est.)</li>
+      </ul>
+      <h4>How delivery is tracked</h4>
+      <ul class="plain">
+        <li><b>Kanban in GitHub Projects:</b> Backlog → Sprint backlog → In progress → Code review → Testing → Done, with a WIP limit of 2 per person.</li>
+        <li><b>Ceremonies:</b> sprint planning, twice-weekly stand-ups plus written updates, backlog refinement, sprint review with the client and advisor, retrospective.</li>
+        <li><b>Burndown every sprint;</b> all Must items planned by S9, so S10 absorbs slippage by deferring Should/Could items – never the MVP.</li>
+      </ul>
+      <div class="spec-foot">
+        <button class="btn sm" type="button" data-open="m-risk">Risk register</button>
+        <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/fitvision-ai/blob/main/diagrams/figures/fig-7.1-timeline.png">Original timeline (HE)</a>
+        <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/fitvision-ai/tree/main/docs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> Work-plan chapter</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="spec" id="m-risk" aria-labelledby="m-risk-t">
+    <div class="spec-head"><div><div class="eyebrow">Risk register · FitVision AI · team plan (4-person Scrum)</div><h3 id="m-risk-t">Risk management</h3></div><button class="spec-close" type="button" aria-label="Close" data-close>×</button></div>
+    <div class="spec-body">
+      <p>Each risk is scored <b>probability × impact</b> (1–5 each). High-severity risks (15–25) get preventive tasks in the sprint backlog and are reviewed at every sprint review; the register is updated at every retrospective.</p>
+      <div class="risk-wrap">
+        <div>
+          <div class="heat" role="img" aria-label="Probability by impact matrix with 8 risks; R-01, R-03 and R-07 are high severity">
+            <div class="ax">5</div><div class="c lo"></div><div class="c md"><span>R-06</span></div><div class="c hi"></div><div class="c hi"></div><div class="c hi"></div>
+            <div class="ax">4</div><div class="c lo"></div><div class="c md"></div><div class="c md"><span>R-02</span></div><div class="c hi"><span>R-01</span><span>R-03</span><span>R-07</span></div><div class="c hi"></div>
+            <div class="ax">3</div><div class="c lo"></div><div class="c lo"></div><div class="c md"><span>R-04</span><span>R-05</span><span>R-08</span></div><div class="c md"></div><div class="c hi"></div>
+            <div class="ax">2</div><div class="c lo"></div><div class="c lo"></div><div class="c lo"></div><div class="c md"></div><div class="c md"></div>
+            <div class="ax">1</div><div class="c lo"></div><div class="c lo"></div><div class="c lo"></div><div class="c lo"></div><div class="c lo"></div>
+            <div class="ax"></div><div class="ax">1</div><div class="ax">2</div><div class="ax">3</div><div class="ax">4</div><div class="ax">5</div>
+          </div>
+          <p class="note" style="margin-top:6px">Vertical: impact · horizontal: probability</p>
+        </div>
+        <ul class="plain" style="font-size:14px">
+          <li><b>R-01</b> Technology – phone performance</li><li><b>R-02</b> Algorithm – pose misdetection</li><li><b>R-03</b> Algorithm – threshold calibration</li><li><b>R-04</b> Infrastructure – report generation load</li><li><b>R-05</b> Reliability – network loss mid-workout</li><li><b>R-06</b> Privacy &amp; security</li><li><b>R-07</b> Schedule – exams &amp; reserve duty</li><li><b>R-08</b> Business – pilot recruitment</li>
+        </ul>
+      </div>
+      <h4>High-severity risks (S = 16)</h4>
+      <div class="table">
+        <div class="tr2 c3 th"><div>Risk</div><div>Mitigation</div><div>Contingency</div></div>
+        <div class="tr2 c3"><div><b>R-01</b> · Mid-range phones drop below 15 FPS or feedback exceeds 300 ms.</div><div>Pose model in a Web Worker; auto-switch to a lighter model below 15 FPS; 640×480 input; measured early in the PoC, incl. iPhone Safari.</div><div>Process every second frame while keeping rep counts; set minimum hardware for the pilot.</div></div>
+        <div class="tr2 c3"><div><b>R-03</b> · Initial angle thresholds don't fit different body types – false alerts or missed errors.</div><div>Thresholds stored as data; calibrated with a certified trainer on 40 labeled videos.</div><div>Downgrade a rule that misses its target to report-only – no live alert.</div></div>
+        <div class="tr2 c3"><div><b>R-07</b> · Exams or team members' reserve duty push velocity below 20–25 SP per sprint.</div><div>A defined backup for every role; all Must items planned by S9; burndown tracked every sprint.</div><div>Defer Should/Could items from S10 by MoSCoW, protecting the MVP.</div></div>
+      </div>
+      <div class="spec-foot">
+        <button class="btn sm" type="button" data-open="m-road">Sprint plan</button>
+        <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/fitvision-ai/tree/main/docs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> Risk chapter</a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- TODO(Yakov): SmartSub spec below is a DRAFT outline – review every line against your real spec before publishing -->
+  <dialog class="spec" id="m-smartsub" aria-labelledby="m-smartsub-t">
+    <div class="spec-head"><div><div class="eyebrow">Spec preview · SmartSub · draft v0.1 – in progress</div><h3 id="m-smartsub-t">SmartSub – requirements, ERD &amp; user flow</h3></div><button class="spec-close" type="button" aria-label="Close" data-close>×</button></div>
+    <div class="spec-body">
+      <div class="two">
+        <div class="panel"><h3>In scope</h3><ul><li>Manual entry of subscriptions and recurring bills</li><li>Renewal and trial-end reminders</li><li>Monthly burn and spend by category</li></ul></div>
+        <div class="panel"><h3>Out of scope (v1)</h3><ul><li>Direct bank connections</li><li>Cancelling services on the user's behalf</li><li>Shared household accounts</li></ul></div>
+      </div>
+      <h4>Requirements (draft)</h4>
+      <div class="table">
+        <div class="tr2 c4 th"><div>ID</div><div>User story</div><div>Priority</div><div>Acceptance criteria</div></div>
+        <div class="tr2 c4"><div>SS-01</div><div>As a user, I want to add a subscription with price, billing cycle and renewal date, so all recurring costs are in one place.</div><div><span class="moscow">Must</span></div><div>Weekly / monthly / yearly / custom cycle; next renewal computed automatically; currency per subscription.</div></div>
+        <div class="tr2 c4"><div>SS-02</div><div>As a user, I want a reminder before a renewal or trial end, so I can cancel in time.</div><div><span class="moscow">Must</span></div><div>Default 3 days before, configurable per subscription; never two reminders for the same charge.</div></div>
+        <div class="tr2 c4"><div>SS-03</div><div>As a user, I want to see my monthly burn, so I know what I really spend.</div><div><span class="moscow">Must</span></div><div>Yearly and weekly plans normalized to monthly; totals per category.</div></div>
+        <div class="tr2 c4"><div>SS-04</div><div>As a user, I want to mark a subscription as cancelled, so it stops counting but keeps its history.</div><div><span class="moscow should">Should</span></div><div>Status changes to Cancelled; past charges remain in reports.</div></div>
+      </div>
+      <h4>ERD (draft)</h4>
+      <div class="erd" style="grid-template-columns:repeat(3,1fr)">
+        <div class="entity"><div class="t">User</div><ul><li class="pk">user_id (PK)</li><li>email</li><li>default_currency</li></ul></div>
+        <div class="entity core"><div class="t">Subscription</div><ul><li class="pk">sub_id (PK)</li><li>user_id · category_id · method_id (FK)</li><li>name · price · currency</li><li>cycle · next_renewal · trial_end</li><li>status</li></ul></div>
+        <div class="entity"><div class="t">Category</div><ul><li class="pk">category_id (PK)</li><li>name</li></ul></div>
+        <div class="entity"><div class="t">PaymentMethod</div><ul><li class="pk">method_id (PK)</li><li>user_id (FK)</li><li>label · last4</li></ul></div>
+        <div class="entity"><div class="t">Charge</div><ul><li class="pk">charge_id (PK)</li><li>sub_id (FK)</li><li>amount · charged_at</li></ul></div>
+        <div class="entity"><div class="t">Reminder</div><ul><li class="pk">reminder_id (PK)</li><li>sub_id (FK)</li><li>remind_at · sent_at</li></ul></div>
+      </div>
+      <p class="note">User 1–N Subscription · Category 1–N Subscription · PaymentMethod 1–N Subscription · Subscription 1–N Charge · Subscription 1–N Reminder</p>
+      <h4>Subscription lifecycle (user flow)</h4>
+      <div class="sm">
+        <div class="st"><b>Added</b><span>user enters details</span></div>
+        <div class="tr">renewal date computed</div>
+        <div class="st"><b>Active</b><span>counts in monthly burn</span></div>
+        <div class="tr">N days before renewal</div>
+        <div class="st"><b>Reminded</b><span>keep or cancel?</span></div>
+        <div class="tr">user cancels</div>
+        <div class="st"><b>Cancelled</b><span>history kept</span></div>
+      </div>
+      <p class="note">If the user keeps it, the charge is logged and the subscription returns to Active with the next renewal date.</p>
+      <div class="spec-foot">
+        <!-- TODO(Yakov): point to the SmartSub repo once it is public -->
+        <a class="btn ghost sm" href="https://github.com/yakov-ashgar27"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> GitHub</a>
+      </div>
+    </div>
+  </dialog>
 </main>
 
-<footer>© 2026 Yakov Ashgar · Built by hand, hosted on GitHub Pages</footer>
+<footer>
+  <nav class="flinks" aria-label="Quick links">
+    <a href="./assets/Yakov_Ashgar_CV.pdf" download="Yakov_Ashgar_CV.pdf">Download CV</a>
+    <a href="https://github.com/yakov-ashgar27">GitHub</a>
+    <a href="https://www.linkedin.com/in/yakov-ashgar-650271392">LinkedIn</a>
+    <a href="mailto:ykhn563@gmail.com">ykhn563@gmail.com</a>
+  </nav>
+  <div>Available from Jan 2027 · 2.5–3 days/week · Haifa &amp; North / Hybrid</div>
+  <div>© 2026 Yakov Ashgar · Built by hand, hosted on GitHub Pages</div>
+</footer>
 <script>
   (function () {
     var root = document.documentElement;
@@ -598,6 +1142,34 @@
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('theme', next); } catch (e) {}
     });
+
+    // Artifact / spec preview modals
+    var opener = null;
+    function openSpec(id, from) {
+      var d = document.getElementById(id);
+      if (!d || typeof d.showModal !== 'function') return false;
+      document.querySelectorAll('dialog.spec[open]').forEach(function (o) { o.close(); });
+      opener = from || opener;
+      d.showModal();
+      d.querySelector('.spec-body').scrollTop = 0;
+      try { history.replaceState(null, '', '#' + id); } catch (e) {}
+      return true;
+    }
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-open]');
+      if (t) { e.preventDefault(); openSpec(t.getAttribute('data-open'), t.closest('dialog') ? null : t); return; }
+      if (e.target.closest('[data-close]')) { e.target.closest('dialog').close(); return; }
+      if (e.target.matches('dialog.spec')) e.target.close();   // click on the backdrop
+    });
+    document.querySelectorAll('dialog.spec').forEach(function (d) {
+      d.addEventListener('close', function () {
+        if (!document.querySelector('dialog.spec[open]')) {
+          try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+          if (opener) { opener.focus(); opener = null; }
+        }
+      });
+    });
+    if (/^#m-[a-z]+$/.test(location.hash)) openSpec(location.hash.slice(1));
   })();
 </script>
 </body>
