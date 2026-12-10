@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bomberman – play in your browser | Yakov Ashgar</title>
+<meta name="description" content="Play the Bomberman course project by Yakov Ashgar in the browser: 5 levels, BFS-hunting enemies, chain-reaction explosions, Hebrew and English. Works with a keyboard or touch.">
+<link rel="canonical" href="https://yakov-ashgar27.github.io/play/bomberman/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141a2e'/%3E%3Ccircle cx='14' cy='19' r='10' fill='%230a0c16' stroke='%23465278' stroke-width='2'/%3E%3Cpath d='M21 10l5-5' stroke='%23decca0' stroke-width='2'/%3E%3Ccircle cx='27' cy='4' r='4' fill='%23ff8c1e'/%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #181a21; color: #f0f0f0; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  body { display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding-bottom: env(safe-area-inset-bottom); }
+  .bar { width: 100%; max-width: 720px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; font-size: 14px; }
+  .bar a { color: #ffd640; text-decoration: none; }
+  .bar a:hover { text-decoration: underline; }
+  .stage { position: relative; width: 100%; max-width: 720px; }
+  canvas { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #nameBox { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; }
+  #nameBox form { display: flex; gap: 8px; margin-top: 140px; }
+  #nameBox input { font: inherit; font-size: 20px; padding: 8px 12px; width: 200px; border-radius: 8px; border: 2px solid #ffd640; background: #10111a; color: #fff; text-align: center; }
+  #nameBox button { font: inherit; font-size: 18px; padding: 8px 16px; border-radius: 8px; border: 0; background: #ffd640; color: #111; font-weight: 600; cursor: pointer; }
+  #pad { display: none; width: 100%; max-width: 720px; justify-content: space-between; align-items: center; padding: 14px 18px 18px; gap: 12px; }
+  body.touch #pad { display: flex; }
+  .dpad { display: grid; grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(3, 58px); gap: 4px; }
+  .dpad button, .act button { border: 0; border-radius: 12px; background: #2b2f3b; color: #fff; font-size: 24px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  .dpad button:active, .dpad button.on, .act button:active { background: #474d5e; }
+  .dpad [data-dir="up"] { grid-column: 2; grid-row: 1; }
+  .dpad [data-dir="left"] { grid-column: 1; grid-row: 2; }
+  .dpad [data-dir="right"] { grid-column: 3; grid-row: 2; }
+  .dpad [data-dir="down"] { grid-column: 2; grid-row: 3; }
+  .act { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .act #bombBtn { width: 92px; height: 92px; border-radius: 50%; background: #ff8c1e; color: #111; font-size: 17px; font-weight: 700; }
+  .act .small { display: flex; gap: 8px; }
+  .act .small button { font-size: 14px; padding: 8px 12px; }
+  .help { max-width: 720px; padding: 0 14px 18px; color: #9699a3; font-size: 13px; text-align: center; }
+  body.touch .help .keys { display: none; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="../../bomberman.html">← Case study</a>
+  <span>Bomberman · browser edition</span>
+  <a href="https://github.com/yakov-ashgar27/Bomberman">Code</a>
+</div>
+
+<div class="stage">
+  <canvas id="c" width="720" height="680" aria-label="Bomberman game"></canvas>
+  <div id="nameBox"><form id="nameForm"><input id="nameInput" maxlength="10" autocomplete="off" aria-label="Your name"><button type="submit" id="nameSave">Save</button></form></div>
+</div>
+
+<div id="pad" aria-label="Touch controls">
+  <div class="dpad">
+    <button data-dir="up" aria-label="Up">▲</button>
+    <button data-dir="left" aria-label="Left">◀</button>
+    <button data-dir="right" aria-label="Right">▶</button>
+    <button data-dir="down" aria-label="Down">▼</button>
+  </div>
+  <div class="act">
+    <button id="bombBtn">BOMB</button>
+    <div class="small"><button id="pauseBtn">Pause</button><button id="quitBtn" hidden>Menu</button></div>
+  </div>
+</div>
+
+<p class="help"><span class="keys">Arrows / WASD: move · Space: bomb · P: pause · M: mute · Enter: select. </span>A web port of the Python + Pygame course project: the same rules, levels and enemy AI, rewritten in JavaScript so it runs in any browser.</p>
+
+<script>
+(function () {
+"use strict";
+
+// ---------------------------------------------------------------- config
+// Same numbers as bomberman/config.py in the original Python project.
+var C = {
+  TS: 48, GW: 15, GH: 13, HUD: 56, MAX_DT: 0.05,
+  FUSE: 2.5, EXPL: 0.5,
+  LIVES: 3, BASE_SPEED: 5, SPEED_STEP: 1, MAX_SPEED: 8,
+  START_BOMBS: 1, MAX_BOMBS: 8, START_FIRE: 1, MAX_FIRE: 8, CONTACT: 0.6,
+  LEVEL_TIME: 180, DEATH_DELAY: 1.5, COMPLETE_DELAY: 2,
+  S_BRICK: 10, S_POWER: 50, S_LEVEL: 500, S_TIME: 5,
+  TURN: 0.2, MAX_SCORES: 5, MAX_NAME: 10
+};
+var W = C.GW * C.TS, H = C.GH * C.TS + C.HUD, TS = C.TS, TOP = C.HUD;
+var ENEMY = { balloon: { speed: 2, points: 100, chase: 0 }, oneal: { speed: 3, points: 200, chase: 6 } };
+var UP = { n: "up", dx: 0, dy: -1 }, DOWN = { n: "down", dx: 0, dy: 1 },
+    LEFT = { n: "left", dx: -1, dy: 0 }, RIGHT = { n: "right", dx: 1, dy: 0 };
+var DIRS = [UP, DOWN, LEFT, RIGHT];  // same order as the Python Direction enum
+var BY_NAME = { up: UP, down: DOWN, left: LEFT, right: RIGHT };
+var OPP = { up: DOWN, down: UP, left: RIGHT, right: LEFT };
+var EMPTY = 0, WALL = 1, BRICK = 2;
+
+// The five levels from levels/level1.txt … level5.txt
+var LEVELS = [
+"###############\n#P...B....BBB.#\n#.#B#.#B#B#B#.#\n#...B..B.BB...#\n#.#.#.#.#.#.#B#\n#..BBEBEBBBBB.#\n#.#.#.#.#.#.#B#\n#...BBBB...B..#\n#.#.#B#B#.#.#.#\n#..B..BB...BB.#\n#2#.#X#B#1#.#.#\n#BBE.B.....BB.#\n###############",
+"###############\n#P....BB...OB.#\n#.#B#.#.#.#.#.#\n#.BB.E.BBB..BB#\n#.#.#.#1#B#B#.#\n#BBB.B.B.BB..B#\n#B#B#B#B#.#.#B#\n#B.B2..3..B.B.#\n#B#E#.#.#B#.#.#\n#BB.BXBB..OBB.#\n#B#B#B#E#.#.#B#\n#B..B.B....B..#\n###############",
+"###############\n#P..B.B..B.BB.#\n#.#.#B#.#.#.#B#\n#.B....B.XBB..#\n#.#.#.#.#B#.#.#\n#...O...B.B.O.#\n#B#.#.#.#.#.#.#\n#.BO2..BB.B1BB#\n#B#.#B#.#.#B#.#\n#BB.E.B.BB.BBB#\n#B#B#B#B#B#E#B#\n#O3BBB.B2...B.#\n###############",
+"###############\n#P..BBBB.XBB..#\n#.#B#.#B#.#.#1#\n#.BBBBBBB..BB2#\n#.#.#.#E#.#B#.#\n#.BOB.BB.BBBBB#\n#B#B#B#B#.#B#B#\n#.....O.BO3.BB#\n#.#.#B#B#B#E#B#\n#3.BBBOBBB...B#\n#B#B#.#B#.#B#.#\n#.B.2O.BBBBB.B#\n###############",
+"###############\n#P..B.BOB..B.E#\n#.#B#B#.#.#.#.#\n#..BBBBOO.....#\n#B#.#.#X#B#B#B#\n#.....BBBB.B.B#\n#.#.#.#O#.#B#B#\n#.BB3BOB..B2B.#\n#B#3#B#O#1#B#.#\n#B.BBBBBB.OBBB#\n#B#.#B#B#B#.#.#\n#B.B.2..BB.3..#\n###############"
+];
+
+function k(x, y) { return x + "," + y; }
+
+function parseLevel(text) {
+  var rows = text.split("\n").filter(function (r) { return r.trim() && r.trim()[0] !== ";"; });
+  var grid = [], lvl = { enemies: [], powerups: {}, start: null, exit: null };
+  rows.forEach(function (row, y) {
+    grid.push([]);
+    for (var x = 0; x < row.length; x++) {
+      var ch = row[x], t = EMPTY;
+      if (ch === "#") t = WALL;
+      else if (ch === "B") t = BRICK;
+      else if (ch === "P") lvl.start = [x, y];
+      else if (ch === "X") { lvl.exit = [x, y]; t = BRICK; }
+      else if (ch === "E") lvl.enemies.push(["balloon", x, y]);
+      else if (ch === "O") lvl.enemies.push(["oneal", x, y]);
+      else if (ch === "1" || ch === "2" || ch === "3") { lvl.powerups[k(x, y)] = { "1": "bomb", "2": "fire", "3": "speed" }[ch]; t = BRICK; }
+      grid[y].push(t);
+    }
+  });
+  lvl.grid = grid;
+  return lvl;
+}
+var LEVEL_DATA = LEVELS.map(parseLevel);
+
+// ---------------------------------------------------------------- entities
+function Mover(x, y, speed) { this.x = x; this.y = y; this.px = x; this.py = y; this.speed = speed; this.cd = 0; this.facing = DOWN; }
+Mover.prototype.canMove = function () { return this.cd <= 0; };
+Mover.prototype.move = function (d) { this.px = this.x; this.py = this.y; this.x += d.dx; this.y += d.dy; this.facing = d; this.cd = 1 / this.speed; };
+Mover.prototype.tick = function (dt) { this.cd = Math.max(0, this.cd - dt); };
+Mover.prototype.placeAt = function (x, y) { this.x = this.px = x; this.y = this.py = y; this.cd = 0; this.facing = DOWN; };
+Mover.prototype.rpos = function () {
+  if (this.cd <= 0) return [this.x, this.y];
+  var t = Math.min(1, Math.max(0, 1 - this.cd * this.speed));
+  return [this.px + (this.x - this.px) * t, this.py + (this.y - this.py) * t];
+};
+
+function Player() {
+  Mover.call(this, 0, 0, C.BASE_SPEED);
+  this.lives = C.LIVES; this.maxBombs = C.START_BOMBS; this.fire = C.START_FIRE; this.alive = true;
+}
+Player.prototype = Object.create(Mover.prototype);
+Player.prototype.applyPowerup = function (kind) {
+  if (kind === "bomb") this.maxBombs = Math.min(C.MAX_BOMBS, this.maxBombs + 1);
+  else if (kind === "fire") this.fire = Math.min(C.MAX_FIRE, this.fire + 1);
+  else if (kind === "speed") this.speed = Math.min(C.MAX_SPEED, this.speed + C.SPEED_STEP);
+};
+
+function Enemy(kind, x, y) {
+  var s = ENEMY[kind];
+  Mover.call(this, x, y, s.speed);
+  this.kind = kind; this.points = s.points; this.chase = s.chase; this.alive = true; this.dir = null;
+}
+Enemy.prototype = Object.create(Mover.prototype);
+
+// ---------------------------------------------------------------- game model
+function Game() { this.state = "menu"; this.score = 0; this.levelIndex = 0; this.player = new Player(); this.events = []; this.reset(); }
+
+Game.prototype.reset = function () {
+  this.grid = LEVEL_DATA[0].grid.map(function (r) { return r.slice(); });
+  this.enemies = []; this.bombs = []; this.flames = {}; this.powerups = {}; this.hidden = {};
+  this.exit = LEVEL_DATA[0].exit; this.exitRevealed = false; this.timeLeft = C.LEVEL_TIME; this.stateTimer = 0;
+};
+Game.prototype.startNew = function () { this.score = 0; this.player = new Player(); this.load(0); this.state = "playing"; };
+Game.prototype.load = function (i) {
+  var d = LEVEL_DATA[i];
+  this.levelIndex = i; this.reset();
+  this.grid = d.grid.map(function (r) { return r.slice(); });
+  this.enemies = d.enemies.map(function (e) { return new Enemy(e[0], e[1], e[2]); });
+  this.hidden = Object.assign({}, d.powerups);
+  this.exit = d.exit;
+  this.player.placeAt(d.start[0], d.start[1]);
+  this.player.alive = true;
+};
+Game.prototype.tile = function (x, y) { return (y < 0 || y >= this.grid.length || x < 0 || x >= this.grid[0].length) ? WALL : this.grid[y][x]; };
+Game.prototype.bombAt = function (x, y) { for (var i = 0; i < this.bombs.length; i++) if (this.bombs[i].x === x && this.bombs[i].y === y) return this.bombs[i]; return null; };
+Game.prototype.walkable = function (x, y) { var t = this.tile(x, y); return t !== WALL && t !== BRICK && !this.bombAt(x, y); };
+Game.prototype.enemiesLeft = function () { return this.enemies.filter(function (e) { return e.alive; }).length; };
+Game.prototype.exitOpen = function () { return this.exitRevealed && this.enemiesLeft() === 0; };
+Game.prototype.togglePause = function () { if (this.state === "playing") this.state = "paused"; else if (this.state === "paused") this.state = "playing"; };
+
+Game.prototype.update = function (dt, actions) {
+  this.events = [];
+  dt = Math.min(dt, C.MAX_DT);
+  if (this.state === "playing") this.updatePlaying(dt, actions);
+  else if (this.state === "died") { this.updateFlames(dt); this.stateTimer -= dt; if (this.stateTimer <= 0) this.afterDeath(); }
+  else if (this.state === "complete") { this.stateTimer -= dt; if (this.stateTimer <= 0) this.advance(); }
+};
+Game.prototype.updatePlaying = function (dt, a) {
+  this.timeLeft = Math.max(0, this.timeLeft - dt);
+  if (this.timeLeft <= 0) { this.kill(); return; }
+  this.updatePlayer(dt, a); this.updateBombs(dt); this.updateFlames(dt); this.updateEnemies(dt); this.collisions();
+  if (this.state === "playing") this.checkExit();
+};
+Game.prototype.updatePlayer = function (dt, a) {
+  var p = this.player; p.tick(dt);
+  if (a.bomb) this.placeBomb();
+  if (!p.canMove()) return;
+  for (var i = 0; i < DIRS.length; i++) {
+    var d = DIRS[i];
+    if (a[d.n]) {
+      p.facing = d;
+      if (this.walkable(p.x + d.dx, p.y + d.dy)) { p.move(d); this.collect(); }
+      break;
+    }
+  }
+};
+Game.prototype.collect = function () {
+  var key = k(this.player.x, this.player.y), kind = this.powerups[key];
+  if (kind) { delete this.powerups[key]; this.player.applyPowerup(kind); this.score += C.S_POWER; this.events.push("powerup"); }
+};
+Game.prototype.placeBomb = function () {
+  var p = this.player;
+  if (!p.alive || this.bombAt(p.x, p.y) || this.bombs.length >= p.maxBombs) return false;
+  this.bombs.push({ x: p.x, y: p.y, range: p.fire, timer: C.FUSE });
+  this.events.push("bomb_placed");
+  return true;
+};
+Game.prototype.updateBombs = function (dt) {
+  this.bombs.forEach(function (b) { b.timer -= dt; });
+  var due = this.bombs.filter(function (b) { return b.timer <= 0; });
+  if (due.length) this.detonate(due);
+};
+Game.prototype.detonate = function (bombs) {
+  var queue = bombs.slice(), done = [], flames = {}, bricks = {};
+  while (queue.length) {
+    var b = queue.pop();
+    if (done.indexOf(b) >= 0) continue;
+    done.push(b);
+    flames[k(b.x, b.y)] = [b.x, b.y];
+    for (var di = 0; di < DIRS.length; di++) {
+      var d = DIRS[di];
+      for (var i = 1; i <= b.range; i++) {
+        var x = b.x + d.dx * i, y = b.y + d.dy * i, t = this.tile(x, y);
+        if (t === WALL) break;
+        flames[k(x, y)] = [x, y];
+        if (t === BRICK) { bricks[k(x, y)] = [x, y]; break; }
+        var other = this.bombAt(x, y);
+        if (other && done.indexOf(other) < 0) { queue.push(other); break; }  // chain reaction
+      }
+    }
+  }
+  this.bombs = this.bombs.filter(function (bb) { return done.indexOf(bb) < 0; });
+  for (var f in flames) this.flames[f] = C.EXPL;
+  for (var bk in bricks) {
+    var pos = bricks[bk];
+    if (this.grid[pos[1]][pos[0]] === BRICK) this.grid[pos[1]][pos[0]] = EMPTY;
+    this.score += C.S_BRICK;
+    if (this.hidden[bk]) { this.powerups[bk] = this.hidden[bk]; delete this.hidden[bk]; }
+    if (pos[0] === this.exit[0] && pos[1] === this.exit[1]) this.exitRevealed = true;
+  }
+  this.events.push("explosion");
+};
+Game.prototype.updateFlames = function (dt) {
+  for (var f in this.flames) { this.flames[f] -= dt; if (this.flames[f] <= 0) delete this.flames[f]; }
+};
+
+// enemy AI: balloon wanders; oneal chases the player with breadth-first search when close
+function manhattan(ax, ay, bx, by) { return Math.abs(ax - bx) + Math.abs(ay - by); }
+Game.prototype.pathStep = function (sx, sy, gx, gy, maxDepth) {
+  if (sx === gx && sy === gy) return null;
+  var queue = [[sx, sy, null, 0]], head = 0, seen = {}; seen[k(sx, sy)] = 1;
+  while (head < queue.length) {
+    var cur = queue[head++];
+    if (cur[3] >= maxDepth) continue;
+    for (var i = 0; i < DIRS.length; i++) {
+      var d = DIRS[i], nx = cur[0] + d.dx, ny = cur[1] + d.dy, key = k(nx, ny);
+      if (seen[key]) continue;
+      var isGoal = nx === gx && ny === gy;
+      if (!isGoal && !this.walkable(nx, ny)) continue;
+      var step = cur[2] || d;
+      if (isGoal) return step;
+      seen[key] = 1;
+      queue.push([nx, ny, step, cur[3] + 1]);
+    }
+  }
+  return null;
+};
+Game.prototype.chooseDirection = function (e) {
+  var self = this;
+  var options = DIRS.filter(function (d) { return self.walkable(e.x + d.dx, e.y + d.dy); });
+  var p = this.player;
+  if (e.chase > 0 && p.alive && manhattan(e.x, e.y, p.x, p.y) <= e.chase) {
+    var step = this.pathStep(e.x, e.y, p.x, p.y, e.chase * 3);
+    if (step) { e.dir = step; return step; }
+  }
+  if (!options.length) return null;
+  if (e.dir && options.indexOf(e.dir) >= 0 && Math.random() >= C.TURN) return e.dir;
+  if (options.length > 1 && e.dir) {
+    var fwd = options.filter(function (d) { return d !== OPP[e.dir.n]; });
+    if (fwd.length) options = fwd;
+  }
+  e.dir = options[Math.floor(Math.random() * options.length)];
+  return e.dir;
+};
+Game.prototype.updateEnemies = function (dt) {
+  for (var i = 0; i < this.enemies.length; i++) {
+    var e = this.enemies[i];
+    if (!e.alive) continue;
+    e.tick(dt);
+    if (e.canMove()) { var d = this.chooseDirection(e); if (d) e.move(d); }
+  }
+};
+Game.prototype.touching = function (e) {
+  var p = this.player;
+  if (e.x === p.x && e.y === p.y) return true;
+  var a = e.rpos(), b = p.rpos();
+  return Math.hypot(a[0] - b[0], a[1] - b[1]) < C.CONTACT;
+};
+Game.prototype.collisions = function () {
+  var self = this;
+  this.enemies.forEach(function (e) {
+    if (!e.alive) return;
+    var hit = self.flames[k(e.x, e.y)] !== undefined || (!e.canMove() && self.flames[k(e.px, e.py)] !== undefined);
+    if (hit) { e.alive = false; self.score += e.points; self.events.push("enemy_killed"); }
+  });
+  this.enemies = this.enemies.filter(function (e) { return e.alive; });
+  if (!this.player.alive) return;
+  if (this.flames[k(this.player.x, this.player.y)] !== undefined || this.enemies.some(function (e) { return self.touching(e); })) this.kill();
+};
+Game.prototype.kill = function () {
+  if (!this.player.alive) return;
+  this.player.alive = false; this.player.lives -= 1;
+  this.state = "died"; this.stateTimer = C.DEATH_DELAY; this.events.push("player_died");
+};
+Game.prototype.afterDeath = function () {
+  if (this.player.lives > 0) { this.load(this.levelIndex); this.state = "playing"; }
+  else { this.state = "over"; this.events.push("game_over"); }
+};
+Game.prototype.checkExit = function () {
+  var p = this.player;
+  if (this.exitOpen() && p.x === this.exit[0] && p.y === this.exit[1]) {
+    this.score += C.S_LEVEL + Math.floor(this.timeLeft) * C.S_TIME;
+    this.state = "complete"; this.stateTimer = C.COMPLETE_DELAY; this.events.push("level_complete");
+  }
+};
+Game.prototype.advance = function () {
+  if (this.levelIndex + 1 < LEVEL_DATA.length) { this.load(this.levelIndex + 1); this.state = "playing"; }
+  else { this.state = "victory"; this.events.push("victory"); }
+};
+
+// ---------------------------------------------------------------- text
+var STR = {
+  en: {
+    subtitle: "Software Engineering Project", start: "Start Game", language: "Language: {name}",
+    sound: "Sound: {state}", highscores: "High Scores", on: "On", off: "Off",
+    controls: "Arrows / WASD: move    Space: bomb    P: pause    M: mute",
+    controls_touch: "Use the buttons below the game", menu_help: "Up / Down: choose    Enter: select    Left / Right: change",
+    menu_help_touch: "Tap an option", paused: "PAUSED", paused_help: "P: resume     Q: quit to menu",
+    paused_help_touch: "Tap to resume", level_complete: "LEVEL {n} COMPLETE!", game_over: "GAME OVER",
+    victory: "YOU WIN!", score_line: "Score: {score}", final_score: "Final score: {score}",
+    press_enter: "Press Enter to continue", tap: "Tap to continue", new_highscore: "NEW HIGH SCORE!",
+    enter_name: "What is your name?", save: "Save", highscores_title: "HIGH SCORES",
+    no_scores: "No scores yet - go play!", back_hint: "Enter / Esc: back", back_tap: "Tap to go back",
+    hud_level: "LEVEL {n}/{total}", hud_score: "SCORE {score}", hud_lives: "LIVES {lives}",
+    hud_enemies: "ENEMIES {n}", pause: "Pause", resume: "Resume", menu: "Menu", bomb: "BOMB"
+  },
+  he: {
+    subtitle: "פרויקט בהנדסת תוכנה", start: "התחלת משחק", language: "שפה: {name}",
+    sound: "צלילים: {state}", highscores: "טבלת שיאים", on: "מופעלים", off: "כבויים",
+    controls: "חיצים: תנועה    רווח: הנחת פצצה    P: עצירה    M: השתקה",
+    controls_touch: "משחקים עם הכפתורים שמתחת למשחק", menu_help: "למעלה ולמטה: בחירה    Enter: אישור    ימינה ושמאלה: שינוי",
+    menu_help_touch: "יש לגעת באפשרות", paused: "המשחק נעצר", paused_help: "P: חזרה למשחק     Q: יציאה לתפריט",
+    paused_help_touch: "יש לגעת כדי לחזור למשחק", level_complete: "שלב {n} הושלם!", game_over: "המשחק נגמר",
+    victory: "ניצחת!", score_line: "הניקוד שלך: {score}", final_score: "הניקוד הסופי: {score}",
+    press_enter: "להמשך יש ללחוץ Enter", tap: "יש לגעת כדי להמשיך", new_highscore: "שיא חדש!",
+    enter_name: "מה השם שלך?", save: "שמירה", highscores_title: "טבלת השיאים",
+    no_scores: "עדיין אין שיאים. קדימה, לשחק!", back_hint: "Enter או Esc: חזרה", back_tap: "יש לגעת כדי לחזור",
+    hud_level: "שלב {n}/{total}", hud_score: "ניקוד {score}", hud_lives: "חיים {lives}",
+    hud_enemies: "אויבים {n}", pause: "עצירה", resume: "המשך", menu: "תפריט", bomb: "פצצה"
+  }
+};
+
+// ---------------------------------------------------------------- storage (optional, per browser)
+function load(key, fallback) { try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } }
+function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+var settings = load("bomberman.settings", { lang: "en", sound: true });
+var scores = load("bomberman.highscores", []);
+if (!Array.isArray(scores)) scores = [];
+
+function tr(key, vals) {
+  var s = (STR[settings.lang] || STR.en)[key] || STR.en[key] || key;
+  if (vals) for (var v in vals) s = s.split("{" + v + "}").join(vals[v]);
+  return s;
+}
+function qualifies(score) { return score > 0 && (scores.length < C.MAX_SCORES || score > scores[scores.length - 1].score); }
+
+// ---------------------------------------------------------------- sound (synthesised, like the original)
+var audio = null;
+function ensureAudio() {
+  if (audio || !settings.sound) return;
+  try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { audio = null; }
+}
+function tone(freq, start, dur, type, vol, slideTo) {
+  var t0 = audio.currentTime + start, o = audio.createOscillator(), g = audio.createGain();
+  o.type = type || "square"; o.frequency.setValueAtTime(freq, t0);
+  if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+  g.gain.setValueAtTime(vol || 0.08, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g); g.connect(audio.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+}
+function noise(dur, vol) {
+  var n = Math.floor(audio.sampleRate * dur), buf = audio.createBuffer(1, n, audio.sampleRate), d = buf.getChannelData(0);
+  for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2);
+  var s = audio.createBufferSource(), g = audio.createGain(); s.buffer = buf; g.gain.value = vol;
+  s.connect(g); g.connect(audio.destination); s.start();
+}
+function sfx(ev) {
+  if (!settings.sound || !audio) return;
+  try {
+    if (audio.state === "suspended") audio.resume();
+    if (ev === "bomb_placed") tone(220, 0, 0.08, "square", 0.06);
+    else if (ev === "explosion") { noise(0.45, 0.35); tone(90, 0, 0.35, "sawtooth", 0.08, 40); }
+    else if (ev === "powerup") [523, 659, 784, 1047].forEach(function (f, i) { tone(f, i * 0.06, 0.1, "square", 0.05); });
+    else if (ev === "enemy_killed") tone(700, 0, 0.18, "square", 0.06, 200);
+    else if (ev === "player_died") tone(440, 0, 0.7, "sawtooth", 0.08, 60);
+    else if (ev === "level_complete") [523, 659, 784, 659, 784, 1047].forEach(function (f, i) { tone(f, i * 0.11, 0.14, "square", 0.05); });
+    else if (ev === "game_over") [392, 330, 262, 196].forEach(function (f, i) { tone(f, i * 0.2, 0.25, "triangle", 0.09); });
+    else if (ev === "victory") [523, 659, 784, 1047, 784, 1047, 1319].forEach(function (f, i) { tone(f, i * 0.12, 0.16, "square", 0.05); });
+    else if (ev === "menu") tone(880, 0, 0.04, "square", 0.03);
+  } catch (e) {}
+}
+
+// ---------------------------------------------------------------- drawing
+var canvas = document.getElementById("c"), ctx = canvas.getContext("2d");
+var dpr = Math.min(window.devicePixelRatio || 1, 2);
+canvas.width = W * dpr; canvas.height = H * dpr; ctx.scale(dpr, dpr);
+
+var COL = {
+  bg: "#181a21", floor: "#3e784a", floorAlt: "#3a7045", wall: "#5c606e", wallLight: "#828796", wallDark: "#3a3d48",
+  brick: "#b06234", mortar: "#784022", hud: "#101116", white: "#f0f0f0", grey: "#9696a0",
+  yellow: "#ffd640", orange: "#ff8c1e", red: "#dc3232", blue: "#3c6ee6"
+};
+var POWER_STYLE = { bomb: ["#32323c", "B"], fire: ["#dc501e", "F"], speed: ["#2896dc", "S"] };
+var ENEMY_COL = { balloon: "#f078aa", oneal: "#825adc" };
+var FONT = { small: "500 17px system-ui, Arial, sans-serif", normal: "500 24px system-ui, Arial, sans-serif", big: "700 48px system-ui, Arial, sans-serif" };
+var clock = 0;
+
+function text(s, size, color, x, y) {
+  ctx.font = FONT[size]; ctx.fillStyle = color; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.direction = settings.lang === "he" ? "rtl" : "ltr";
+  ctx.fillText(String(s), x, y);
+}
+function rrect(x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); }
+function circle(x, y, r, color) { ctx.beginPath(); ctx.arc(x, y, Math.max(0, r), 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill(); }
+function line(x1, y1, x2, y2, color, w) { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.strokeStyle = color; ctx.lineWidth = w; ctx.stroke(); }
+function overlay(a) { ctx.fillStyle = "rgba(0,0,0," + a + ")"; ctx.fillRect(0, 0, W, H); }
+function mx(x) { return settings.lang === "he" ? W - x : x; }
+
+function drawGrid() {
+  for (var y = 0; y < game.grid.length; y++) for (var x = 0; x < game.grid[0].length; x++) {
+    var px = x * TS, py = y * TS + TOP, t = game.grid[y][x];
+    if (t === WALL) {
+      ctx.fillStyle = COL.wall; ctx.fillRect(px, py, TS, TS);
+      line(px, py + 1.5, px + TS, py + 1.5, COL.wallLight, 3); line(px + 1.5, py, px + 1.5, py + TS, COL.wallLight, 3);
+      line(px, py + TS - 1.5, px + TS, py + TS - 1.5, COL.wallDark, 3); line(px + TS - 1.5, py, px + TS - 1.5, py + TS, COL.wallDark, 3);
+    } else {
+      ctx.fillStyle = (x + y) % 2 === 0 ? COL.floor : COL.floorAlt; ctx.fillRect(px, py, TS, TS);
+      if (t === BRICK) {
+        ctx.fillStyle = COL.brick; ctx.fillRect(px + 1, py + 1, TS - 2, TS - 2);
+        var h = TS / 3;
+        for (var r = 1; r < 3; r++) line(px, py + r * h, px + TS - 1, py + r * h, COL.mortar, 2);
+        for (r = 0; r < 3; r++) { var off = r % 2 ? TS / 2 : TS / 4; line(px + off, py + r * h, px + off, py + (r + 1) * h, COL.mortar, 2); }
+      }
+    }
+  }
+}
+function drawExit() {
+  if (!game.exitRevealed) return;
+  var x = game.exit[0] * TS + 5, y = game.exit[1] * TS + TOP + 3, w = TS - 10, h = TS - 6;
+  rrect(x, y, w, h, 6); ctx.fillStyle = game.exitOpen() ? "#3cc85a" : "#5a5a5a"; ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = "#141414"; ctx.stroke();
+  circle(x + w - 9, y + h / 2, 3, COL.yellow);
+}
+function drawPowerups() {
+  for (var key in game.powerups) {
+    var p = key.split(",").map(Number), st = POWER_STYLE[game.powerups[key]];
+    var x = p[0] * TS + 6, y = p[1] * TS + TOP + 6;
+    rrect(x, y, TS - 12, TS - 12, 8); ctx.fillStyle = st[0]; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = COL.white; ctx.stroke();
+    var keep = ctx.direction; text(st[1], "normal", COL.white, x + (TS - 12) / 2, y + (TS - 12) / 2 + 1); ctx.direction = keep;
+  }
+}
+function drawBombs() {
+  game.bombs.forEach(function (b) {
+    var cx = b.x * TS + TS / 2, cy = b.y * TS + TOP + TS / 2;
+    var pulse = 1 + 0.08 * Math.sin((C.FUSE - b.timer) * (6 + 10 / Math.max(b.timer, 0.3)));
+    var r = TS * 0.36 * pulse;
+    circle(cx, cy, r, "#141419"); circle(cx - r / 3, cy - r / 3, r / 4, "#50505a");
+    var fx = cx + r / 2, fy = cy - r - 4;
+    line(cx + r / 3, cy - r + 4, fx, fy, "#c8b478", 3);
+    if (Math.floor(clock * 12) % 2 === 0) circle(fx, fy, 4, COL.yellow);
+  });
+}
+function drawFlames() {
+  for (var key in game.flames) {
+    var p = key.split(",").map(Number), s = Math.max(0.2, game.flames[key] / C.EXPL), shrink = TS * (1 - s) * 0.25;
+    var x = p[0] * TS + shrink, y = p[1] * TS + TOP + shrink, w = TS - 2 * shrink;
+    rrect(x, y, w, w, 10); ctx.fillStyle = COL.orange; ctx.fill();
+    rrect(x + 7, y + 7, w - 14, w - 14, 8); ctx.fillStyle = COL.yellow; ctx.fill();
+  }
+}
+function eyes(cx, cy, f, size) {
+  var dx = f.dx * size / 2, dy = f.dy * size / 2;
+  [-1, 1].forEach(function (side) {
+    var ex = cx + side * size + dx, ey = cy - size / 2 + dy;
+    circle(ex, ey, size / 2 + 2, COL.white); circle(ex + dx / 2, ey + dy / 2, size / 3, "#0a0a0a");
+  });
+}
+function drawPlayer() {
+  var p = game.player, rp = p.rpos(), cx = rp[0] * TS + TS / 2, cy = rp[1] * TS + TOP + TS / 2;
+  if (!p.alive) { var t = Math.max(0, game.stateTimer / C.DEATH_DELAY), r = TS * 0.4 * t; if (r > 2) circle(cx, cy, r, COL.red); return; }
+  var bw = TS * 0.7, bh = TS * 0.78, by = cy + 2;
+  ctx.beginPath(); ctx.ellipse(cx, by, bw / 2, bh / 2, 0, 0, Math.PI * 2); ctx.fillStyle = COL.white; ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = COL.blue; ctx.stroke();
+  ctx.fillStyle = "#e6468c"; ctx.fillRect(cx - bw / 2 + 4, by + 4, bw - 8, 5);
+  eyes(cx, cy, p.facing, 7);
+}
+function drawEnemy(e) {
+  var rp = e.rpos(), cx = rp[0] * TS + TS / 2, cy = rp[1] * TS + TOP + TS / 2 + 2 * Math.sin(clock * 6 + rp[0] + rp[1]);
+  circle(cx, cy, TS * 0.38, ENEMY_COL[e.kind]);
+  ctx.lineWidth = 2; ctx.strokeStyle = "#1e141e"; ctx.stroke();
+  eyes(cx, cy, e.dir || DOWN, 6);
+  if (e.kind === "oneal") { line(cx - 12, cy - 14, cx - 3, cy - 9, "#140a14", 3); line(cx + 12, cy - 14, cx + 3, cy - 9, "#140a14", 3); }
+}
+function pad(n) { var s = String(n); while (s.length < 6) s = "0" + s; return s; }
+function drawHud() {
+  ctx.fillStyle = COL.hud; ctx.fillRect(0, 0, W, TOP);
+  var p = game.player, secs = Math.ceil(game.timeLeft), y = TOP / 2;
+  var time = Math.floor(secs / 60) + ":" + ("0" + (secs % 60)).slice(-2);
+  text(tr("hud_level", { n: game.levelIndex + 1, total: LEVEL_DATA.length }), "small", COL.yellow, mx(70), y);
+  text(tr("hud_score", { score: pad(game.score) }), "small", COL.white, mx(215), y);
+  text(time, "normal", game.timeLeft < 30 ? COL.red : COL.white, mx(345), y);
+  text(tr("hud_lives", { lives: Math.max(p.lives, 0) }), "small", "#ff7878", mx(445), y);
+  text("B" + p.maxBombs + " F" + p.fire + " S" + Math.floor(p.speed), "small", COL.grey, mx(555), y);
+  text(tr("hud_enemies", { n: game.enemiesLeft() }), "small", COL.grey, mx(662), y);
+}
+function drawGame() {
+  ctx.fillStyle = COL.bg; ctx.fillRect(0, 0, W, H);
+  drawGrid(); drawExit(); drawPowerups(); drawBombs(); drawFlames();
+  game.enemies.forEach(drawEnemy); drawPlayer(); drawHud();
+  var cx = W / 2, cy = H / 2;
+  if (game.state === "paused") {
+    overlay(0.67); text(tr("paused"), "big", COL.white, cx, cy - 30);
+    text(tr(isTouch ? "paused_help_touch" : "paused_help"), "small", COL.grey, cx, cy + 30);
+  } else if (game.state === "complete") {
+    overlay(0.55); text(tr("level_complete", { n: game.levelIndex + 1 }), "big", COL.yellow, cx, cy);
+  } else if (game.state === "over" || game.state === "victory") {
+    var win = game.state === "victory";
+    overlay(0.67); text(tr(win ? "victory" : "game_over"), "big", win ? COL.yellow : COL.red, cx, cy - 30);
+    text(tr(win ? "final_score" : "score_line", { score: game.score }), "normal", COL.white, cx, cy + 25);
+    text(tr(isTouch ? "tap" : "press_enter"), "small", COL.grey, cx, cy + 65);
+  }
+}
+
+var MENU = ["start", "language", "sound", "highscores"];
+var menuSel = 0;
+function menuLabel(item) {
+  if (item === "language") return tr("language", { name: settings.lang === "he" ? "עברית" : "English" });
+  if (item === "sound") return tr("sound", { state: tr(settings.sound ? "on" : "off") });
+  return tr(item);
+}
+function drawMenu() {
+  ctx.fillStyle = COL.bg; ctx.fillRect(0, 0, W, H);
+  var cx = W / 2;
+  text("BOMBERMAN", "big", COL.orange, cx, 150 + 6 * Math.sin(clock * 2));
+  text(tr("subtitle"), "small", COL.grey, cx, 205);
+  MENU.forEach(function (item, i) {
+    var sel = i === menuSel, label = menuLabel(item);
+    text(sel ? "> " + label + " <" : label, "normal", sel ? COL.yellow : COL.white, cx, 290 + i * 55);
+  });
+  text(tr(isTouch ? "menu_help_touch" : "menu_help"), "small", COL.grey, cx, H - 85);
+  text(tr(isTouch ? "controls_touch" : "controls"), "small", COL.grey, cx, H - 50);
+}
+var highlight = -1;
+function drawScores() {
+  ctx.fillStyle = COL.bg; ctx.fillRect(0, 0, W, H);
+  var cx = W / 2;
+  text(tr("highscores_title"), "big", COL.orange, cx, 130);
+  if (!scores.length) text(tr("no_scores"), "normal", COL.grey, cx, 300);
+  scores.forEach(function (e, i) {
+    var c = highlight === i ? COL.yellow : COL.white, y = 230 + i * 50;
+    text((i + 1) + ".", "normal", c, mx(200), y); text(e.name, "normal", c, cx, y); text(e.score, "normal", c, mx(520), y);
+  });
+  text(tr(isTouch ? "back_tap" : "back_hint"), "small", COL.grey, cx, H - 60);
+}
+function drawName() {
+  ctx.fillStyle = COL.bg; ctx.fillRect(0, 0, W, H);
+  var cx = W / 2;
+  text(tr("new_highscore"), "big", COL.yellow, cx, 200);
+  text(game.score, "normal", COL.white, cx, 270);
+  text(tr("enter_name"), "normal", COL.grey, cx, 330);
+}
+
+// ---------------------------------------------------------------- app shell
+var game = new Game();
+var screen = "menu";   // menu | game | name | scores
+var held = { up: false, down: false, left: false, right: false }, order = [], bombQueued = false;
+var isTouch = ("ontouchstart" in window) || navigator.maxTouchPoints > 0;
+if (isTouch) document.body.classList.add("touch");
+var nameBox = document.getElementById("nameBox"), nameInput = document.getElementById("nameInput");
+var pauseBtn = document.getElementById("pauseBtn"), quitBtn = document.getElementById("quitBtn");
+
+function refreshButtons() {
+  pauseBtn.textContent = tr(game.state === "paused" ? "resume" : "pause");
+  quitBtn.textContent = tr("menu");
+  quitBtn.hidden = !(screen === "game" && game.state === "paused");
+  document.getElementById("bombBtn").textContent = tr("bomb");
+  document.getElementById("nameSave").textContent = tr("save");
+  document.documentElement.lang = settings.lang;
+}
+function setScreen(s) {
+  screen = s;
+  nameBox.style.display = s === "name" ? "flex" : "none";
+  if (s === "name") { nameInput.value = ""; nameInput.dir = settings.lang === "he" ? "rtl" : "ltr"; setTimeout(function () { nameInput.focus(); }, 30); }
+  refreshButtons();
+}
+function startGame() { ensureAudio(); game.startNew(); highlight = -1; setScreen("game"); }
+function menuActivate(i, step) {
+  var item = MENU[i]; sfx("menu");
+  if (item === "start") startGame();
+  else if (item === "language") { settings.lang = settings.lang === "en" ? "he" : "en"; save("bomberman.settings", settings); refreshButtons(); }
+  else if (item === "sound") { settings.sound = !settings.sound; save("bomberman.settings", settings); if (settings.sound) ensureAudio(); }
+  else if (item === "highscores") { highlight = -1; setScreen("scores"); }
+}
+function finishRun() {
+  if (qualifies(game.score)) setScreen("name");
+  else { highlight = -1; setScreen("scores"); }
+}
+function saveName(name) {
+  name = (name || "").trim().slice(0, C.MAX_NAME) || "Player";
+  var entry = { name: name, score: game.score };
+  scores.push(entry);
+  scores.sort(function (a, b) { return b.score - a.score; });
+  scores = scores.slice(0, C.MAX_SCORES);
+  highlight = scores.indexOf(entry);
+  save("bomberman.highscores", scores);
+  setScreen("scores");
+}
+document.getElementById("nameForm").addEventListener("submit", function (e) { e.preventDefault(); saveName(nameInput.value); });
+
+var KEYMAP = { ArrowUp: "up", KeyW: "up", ArrowDown: "down", KeyS: "down", ArrowLeft: "left", KeyA: "left", ArrowRight: "right", KeyD: "right" };
+function press(dir, on) {
+  held[dir] = on;
+  order = order.filter(function (d) { return d !== dir; });
+  if (on) order.push(dir);
+}
+window.addEventListener("keydown", function (e) {
+  if (screen === "name") return;  // typing in the name box
+  var dir = KEYMAP[e.code], confirm = e.code === "Enter" || e.code === "NumpadEnter";
+  if (dir || e.code === "Space") e.preventDefault();
+  ensureAudio();
+  if (screen === "menu") {
+    if (dir === "up") { menuSel = (menuSel + MENU.length - 1) % MENU.length; sfx("menu"); }
+    else if (dir === "down") { menuSel = (menuSel + 1) % MENU.length; sfx("menu"); }
+    else if ((dir === "left" || dir === "right") && (MENU[menuSel] === "language" || MENU[menuSel] === "sound")) menuActivate(menuSel);
+    else if (confirm || e.code === "Space") menuActivate(menuSel);
+    return;
+  }
+  if (screen === "scores") { if (confirm || e.code === "Escape") setScreen("menu"); return; }
+  // game screen
+  if (e.code === "KeyM") { settings.sound = !settings.sound; save("bomberman.settings", settings); if (settings.sound) ensureAudio(); return; }
+  if (game.state === "over" || game.state === "victory") { if (confirm) finishRun(); return; }
+  if (e.code === "KeyP" || e.code === "Escape") { game.togglePause(); refreshButtons(); return; }
+  if (game.state === "paused") { if (e.code === "KeyQ") { game.state = "menu"; setScreen("menu"); } return; }
+  if (dir && !e.repeat) press(dir, true);
+  if (e.code === "Space" && !e.repeat) bombQueued = true;
+});
+window.addEventListener("keyup", function (e) { var dir = KEYMAP[e.code]; if (dir) press(dir, false); });
+window.addEventListener("blur", function () { for (var d in held) held[d] = false; order = []; if (screen === "game" && game.state === "playing") { game.togglePause(); refreshButtons(); } });
+
+// touch / mouse on the canvas: menus, continue, resume
+canvas.addEventListener("pointerdown", function (e) {
+  ensureAudio();
+  var r = canvas.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height;
+  if (screen === "menu") {
+    for (var i = 0; i < MENU.length; i++) if (Math.abs(y - (290 + i * 55)) < 26 && Math.abs(x - W / 2) < 230) { menuSel = i; menuActivate(i); return; }
+  } else if (screen === "scores") setScreen("menu");
+  else if (screen === "game") {
+    if (game.state === "over" || game.state === "victory") finishRun();
+    else if (game.state === "paused") { game.togglePause(); refreshButtons(); }
+  }
+});
+document.querySelectorAll(".dpad button").forEach(function (b) {
+  var dir = b.getAttribute("data-dir");
+  b.addEventListener("pointerdown", function (e) { e.preventDefault(); ensureAudio(); b.setPointerCapture && b.setPointerCapture(e.pointerId); b.classList.add("on"); press(dir, true); });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (ev) { b.addEventListener(ev, function () { b.classList.remove("on"); press(dir, false); }); });
+  b.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+});
+document.getElementById("bombBtn").addEventListener("pointerdown", function (e) {
+  e.preventDefault(); ensureAudio();
+  if (screen === "game" && game.state === "playing") bombQueued = true;
+  else if (screen === "menu") startGame();
+});
+pauseBtn.addEventListener("click", function () { if (screen === "game") { game.togglePause(); refreshButtons(); } });
+quitBtn.addEventListener("click", function () { game.state = "menu"; setScreen("menu"); });
+
+// main loop
+var last = performance.now();
+function frame(now) {
+  var dt = (now - last) / 1000; last = now; clock += dt;
+  if (screen === "game") {
+    var actions = { bomb: bombQueued };
+    var latest = order[order.length - 1];   // the most recent direction held wins
+    if (latest) actions[latest] = true;
+    bombQueued = false;
+    var before = game.state;
+    game.update(dt, actions);
+    game.events.forEach(sfx);
+    if (game.state !== before) refreshButtons();
+    drawGame();
+  } else if (screen === "menu") drawMenu();
+  else if (screen === "scores") drawScores();
+  else if (screen === "name") drawName();
+  requestAnimationFrame(frame);
+}
+refreshButtons();
+requestAnimationFrame(frame);
+
+// small hook for automated checks
+window.__bomberman = { game: game, Game: Game, LEVEL_DATA: LEVEL_DATA, get screen() { return screen; }, start: startGame };
+})();
+</script>
+</body>
+</html>
