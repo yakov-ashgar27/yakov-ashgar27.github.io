@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexusGrid AI · demo | Yakov Ashgar</title>
+<meta name="description" content="Try the NexusGrid AI workflow in your browser: watch a simulated data hall, cause a problem, simulate a cooling change and measure whether the saving really happened.">
+<link rel="canonical" href="https://yakov-ashgar27.github.io/demo/nexusgrid/">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="ribbon"><p><b>Simplified demo.</b> It follows the same workflow as NexusGrid AI on a simulated site. The real product’s analysis methods are private and are not included here.</p><a href="../../nexusgrid.html">← About the project</a></div>
+<div class="app">
+  <nav class="side" aria-label="Demo screens">
+    <div class="logo"><i>N</i><span>NexusGrid AI<small>Simulated site</small></span></div>
+    <button data-go="dash" type="button">Dashboard</button>
+    <button data-go="alerts" type="button">Alerts <em id="nAlerts"></em></button>
+    <button data-go="sim" type="button">Scenario simulator</button>
+    <button data-go="recs" type="button">Recommendations <em id="nRecs"></em></button>
+    <button data-go="report" type="button">Executive summary</button>
+  </nav>
+  <main>
+    <div class="bar">
+      <div><b id="clock"></b><span class="syn">Synthetic data</span></div>
+      <div class="ctl"><button id="play" type="button" class="b2">Pause</button><button id="day" type="button" class="b2">Skip a day</button><button id="reset" type="button" class="b2">Start over</button></div>
+    </div>
+    <ol class="tour" id="tour">
+      <li data-k="break">Cause a problem</li><li data-k="open">Open the alert</li><li data-k="simulate">Simulate a change</li><li data-k="apply">Approve and carry it out</li><li data-k="verify">See if it really saved</li>
+    </ol>
+    <section id="dash" class="view">
+      <h1>Operations dashboard</h1>
+      <div class="kpis" id="kpis"></div>
+      <div class="cols">
+        <div class="card"><h2>Server hall</h2><p class="mut">Air temperature at each rack. The limit is 27 °C.</p><div id="hall"></div></div>
+        <div class="card"><h2>Cause a problem</h2><p class="mut">Pick one and watch the hall. The alert comes only after the readings stay unusual for a few hours.</p>
+          <div class="faults"><button data-f="air" type="button"><b>Block the airflow</b>Warm air collects around a few racks</button><button data-f="fan" type="button"><b>Wear out a cooling unit</b>The same cooling takes more power</button><button data-f="sensor" type="button"><b>Freeze a sensor</b>One reading stops changing</button></div>
+          <p id="faultNow" class="mut" aria-live="polite"></p></div>
+      </div>
+      <div class="card"><h2>Power, last 7 days</h2><div id="chart"></div></div>
+    </section>
+    <section id="alerts" class="view"><h1>Alerts</h1><div id="alertList"></div></section>
+    <section id="sim" class="view">
+      <h1>Scenario simulator</h1><p class="mut">What if the cooling air were a little warmer? Cooling would need less power, but the racks would get warmer too.</p>
+      <div class="cols">
+        <div class="card"><h2>Proposed change</h2><label for="dt">Raise the supply air temperature by <b id="dtv"></b></label><input id="dt" type="range" min="0.5" max="5" step="0.5" value="1.5"><div id="simNow"></div></div>
+        <div class="card"><h2>Estimated result</h2><div id="simOut" aria-live="polite"></div></div>
+      </div>
+    </section>
+    <section id="recs" class="view"><h1>Recommendations</h1><p class="mut">People decide and act. The system only records what was done, and then measures it.</p><div id="recList"></div></section>
+    <section id="report" class="view"><h1>Executive summary</h1><div id="rep"></div></section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

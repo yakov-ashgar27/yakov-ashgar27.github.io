@@ -272,6 +272,7 @@
   @media (max-width: 680px) { .nextp { grid-template-columns: 1fr; } }
   svg.level { image-rendering: pixelated; }
 </style>
+<link rel="stylesheet" href="css/explore.css">
 </head>
 <body>
 <header>
@@ -281,17 +282,18 @@
     <button id="theme" aria-label="Switch between light and dark mode" title="Light / dark mode"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2v16a8 8 0 0 1 0-16z"/></svg></button>
   </nav>
 </header>
-<main>
+<main class="g-ai">
   <a class="back" href="index.html#projects">← back to projects</a>
   <div class="eyebrow">Final project · University of Haifa</div>
   <h1><b>FitVision</b> AI</h1>
   <p class="lead">A web information system that watches a workout through the phone camera, coaches technique in real time, and turns every set into an analytical progress report for the trainer.</p>
   <div class="links">
-    <a class="btn" href="https://fitvision-ai-naoj.onrender.com">▶ Live demo</a>
+    <a class="btn" href="https://fitvision-ai-naoj.onrender.com">▶ Try the demo</a>
     <a class="btn ghost" href="https://github.com/yakov-ashgar27/fitvision-ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> Source code</a>
   </div>
   <p class="note">Demo login: trainer <b>trainer@fitvision.app</b> or trainee <b>trainee@fitvision.app</b>, password <b>Demo1234!</b> · The demo runs on a free server that sleeps when idle, so the first load can take about a minute.</p>
 
+  <section class="xp" aria-label="Why this project"><div class="xw"><div><b>The purpose</b><p>Give every trainee a coach that watches their technique, and every trainer a clear progress report.</p></div><div><b>The problem it solves</b><p>People who train alone get no feedback on their form, and trainers can’t see what happens between sessions.</p></div><div><b>Why it’s special</b><p>It corrects you live through an ordinary phone camera, and the video never leaves the phone.</p></div></div></section>
   <div class="facts">
     <div class="fact"><div class="k">Project</div><div class="v">Final project · University of Haifa</div></div>
     <div class="fact"><div class="k">Team</div><div class="v">4 students · Scrum</div></div>
@@ -456,7 +458,7 @@
     <span class="chip">Redis &amp; RQ</span><span class="chip">JWT &amp; RBAC</span><span class="chip">Playwright</span><span class="chip">pytest</span><span class="chip">Vitest</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span>
   </div>
   <div class="nextp">
-    <a href="bomberman.html"><small>← previous</small>Bomberman</a>
+    <a href="nexusgrid.html"><small>← previous</small>NexusGrid AI</a>
     <a href="yakov-llm.html" style="text-align:right"><small>next →</small>yakov.LLM</a>
   </div>
 

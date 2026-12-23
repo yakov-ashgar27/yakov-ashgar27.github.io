@@ -272,6 +272,7 @@
   @media (max-width: 680px) { .nextp { grid-template-columns: 1fr; } }
   svg.level { image-rendering: pixelated; }
 </style>
+<link rel="stylesheet" href="css/explore.css">
 </head>
 <body>
 <header>
@@ -281,7 +282,7 @@
     <button id="theme" aria-label="Switch between light and dark mode" title="Light / dark mode"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2v16a8 8 0 0 1 0-16z"/></svg></button>
   </nav>
 </header>
-<main>
+<main class="g-play">
   <a class="back" href="index.html#projects">← back to projects</a>
   <div class="eyebrow">Web game · puzzle-stealth</div>
   <h1><b>The Map</b> Lies</h1>
@@ -292,6 +293,7 @@
   </div>
   <p class="note">Installable as an app on Windows, Mac, Android, iPhone and iPad, and playable offline. Hebrew by default, English one click away.</p>
 
+  <section class="xp" aria-label="Why this project"><div class="xw"><div><b>The idea</b><p>A puzzle-stealth game about doubting the one tool you were given.</p></div><div><b>The challenge</b><p>Most games teach you to trust the minimap. Here you cross a dark dungeon by lantern light and have to catch the map lying.</p></div><div><b>Why it’s special</b><p>Endless generated levels, with a validator that proves each one can be solved without guessing. Checked on 500 levels.</p></div></div></section>
   <div class="facts">
     <div class="fact"><div class="k">Type</div><div class="v">Puzzle-stealth web game</div></div>
     <div class="fact"><div class="k">Stack</div><div class="v">React 19 · TypeScript · Vite</div></div>
@@ -375,7 +377,7 @@
   </div>
 
   <div class="nextp">
-    <a href="yakov-llm.html"><small>← previous</small>yakov.LLM</a>
+    <a href="guardstream.html"><small>← previous</small>GuardStream</a>
     <a href="bomberman.html" style="text-align:right"><small>next →</small>Bomberman</a>
   </div>
 

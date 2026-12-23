@@ -305,6 +305,7 @@
   .nx .promise em { font-style: normal; color: #ffb27a; } .nx .promise i { font-style: normal; color: #6ee7b7; }
   .nx-copy > p.more { color: #a9c3ce; font-size: 15px; }
   .nx .btn { background: #6fd6ef; border-color: #6fd6ef; color: #04212c; }
+  .nx .btn.alt { background: transparent; color: #6fd6ef; }
   .nx-scene { min-width: 0; }
   .nx-scene canvas { display: block; width: 100%; height: 350px; }
   .nx-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 0 20px 8px; }
@@ -420,7 +421,7 @@
         <h3><a href="nexusgrid.html"><b>NexusGrid</b> AI</a></h3>
         <p class="promise">Find the <em>energy a data centre wastes</em>, and <i>prove what was saved</i>.</p>
         <p class="more">My biggest project so far: an analytics platform for data-centre energy, cooling and computing capacity. It spots problems, forecasts what is coming, tests a change in simulation, and reports the result to management.</p>
-        <div class="links"><a class="btn" href="nexusgrid.html">Explore the project</a></div>
+        <div class="links"><a class="btn" href="nexusgrid.html">Explore the project</a><a class="btn alt" href="demo/nexusgrid/">▶ Try the demo</a></div>
       </div>
       <div class="nx-scene">
         <canvas role="img" aria-label="Animated illustration of a data hall: a hot spot appears among the server racks, is found, a change is simulated, and the area returns to normal"></canvas>
@@ -433,12 +434,12 @@
   </article>
 
   <div class="picker" role="group" aria-label="Choose a topic"><button type="button" data-pick="all" aria-pressed="true">Everything</button><button type="button" class="g-ai" data-pick="ai" aria-pressed="false">Personal AI assistants</button><button type="button" class="g-biz" data-pick="biz" aria-pressed="false">Smarter business decisions</button><button type="button" class="g-watch" data-pick="watch" aria-pressed="false">Live monitoring</button><button type="button" class="g-play" data-pick="play" aria-pressed="false">Games</button><button type="button" class="dice" id="surprise">Surprise me</button></div>
-  <p class="legend" style="margin:14px 0 0">These nine all open live in your browser, no sign-up. Each card also links to its code.</p>
+  <p class="legend" style="margin:14px 0 0">Explore any project for the full story, or try it live in your browser with no sign-up.</p>
   <section class="group g-ai" data-group="ai" aria-labelledby="g-ai">
     <div class="ghead"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M5 9h14v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM9 13v2M15 13v2M2.5 13v3M21.5 13v3"/></svg></div><div><h3 id="g-ai">Personal AI assistants</h3><p>A coach, a guide and an organiser that work for one person: you.</p></div></div>
     <div class="grid2">
   <article class="pcard wide">
-    <a class="media" href="fitness-tracker.html" aria-label="FitVision AI case study"><img src="img/projects/fitvision.webp" width="1600" height="1000" alt="FitVision AI app screens: live workout with skeleton overlay, camera setup, home" loading="lazy"></a>
+    <a class="media" href="fitness-tracker.html" aria-label="Explore FitVision AI"><img src="img/projects/fitvision.webp" width="1600" height="1000" alt="FitVision AI app screens: live workout with skeleton overlay, camera setup, home" loading="lazy"></a>
     <div class="body">
       <div class="eyebrow">Final project · featured</div>
       <h3><a href="fitness-tracker.html">FitVision AI</a></h3>
@@ -451,15 +452,15 @@
       </ul></details>
       <div class="tags"><span class="tag">React</span><span class="tag">MediaPipe</span><span class="tag">FastAPI</span><span class="tag">SQL Server</span><span class="tag">Redis</span><span class="tag">66 tests</span></div>
       <div class="links">
-        <a class="btn sm" href="https://fitvision-ai-naoj.onrender.com">▶ Open the app</a>
-        <a class="btn ghost sm" href="fitness-tracker.html">Case study</a>
-        <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/fitvision-ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> Code</a>
-      </div>
+          <a class="btn sm" href="fitness-tracker.html" aria-label="Explore FitVision AI">Explore the project</a>
+          <a class="btn ghost sm" href="https://fitvision-ai-naoj.onrender.com">▶ Try the demo</a>
+          <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/fitvision-ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> Code</a>
+        </div>
       <p class="try-note">Demo login: trainer <code>trainer@fitvision.app</code> or trainee <code>trainee@fitvision.app</code>, password <code>Demo1234!</code> · The free server sleeps when idle, so the first load can take about a minute.</p>
     </div>
   </article>
 <article class="pcard">
-    <a class="media" href="yakov-llm.html" aria-label="yakov.LLM case study"><img src="img/projects/yakov-llm.webp" width="1600" height="1000" alt="yakov.LLM home screen: ask about any of my projects" loading="lazy"></a>
+    <a class="media" href="yakov-llm.html" aria-label="Explore yakov.LLM"><img src="img/projects/yakov-llm.webp" width="1600" height="1000" alt="yakov.LLM home screen: ask about any of my projects" loading="lazy"></a>
     <div class="body">
       <div class="eyebrow">AI project · retrieval-augmented generation</div>
       <h3><a href="yakov-llm.html">yakov.LLM</a></h3>
@@ -473,17 +474,17 @@
       </ul></details>
       <div class="tags"><span class="tag">RAG</span><span class="tag">BM25</span><span class="tag">LLM APIs</span><span class="tag">SSE streaming</span><span class="tag">GitHub Actions</span><span class="tag">120+ tests</span></div>
       <div class="links">
-        <a class="btn sm" href="https://yakov-ashgar27.github.io/yakov.LLM/">▶ Open the app</a>
-        <a class="btn ghost sm" href="yakov-llm.html">Case study</a>
-        <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/yakov.LLM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> Code</a>
-      </div>
+          <a class="btn sm" href="yakov-llm.html" aria-label="Explore yakov.LLM">Explore the project</a>
+          <a class="btn ghost sm" href="https://yakov-ashgar27.github.io/yakov.LLM/">▶ Try the demo</a>
+          <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/yakov.LLM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> Code</a>
+        </div>
     </div>
   </article>
 <article class="pcard">
-    <a class="media" href="https://yakov-ashgar27.github.io/DocMind/" aria-label="DocMind website"><img src="img/projects/docmind.webp" width="1600" height="1000" alt="DocMind assistant on desktop finding an identity card and proof of enrollment" loading="lazy"></a>
+    <a class="media" href="docmind.html" aria-label="Explore DocMind"><img src="img/projects/docmind.webp" width="1600" height="1000" alt="DocMind assistant on desktop finding an identity card and proof of enrollment" loading="lazy"></a>
     <div class="body">
       <div class="eyebrow">Mobile app · personal document assistant</div>
-      <h3><a href="https://yakov-ashgar27.github.io/DocMind/">DocMind</a></h3>
+      <h3><a href="docmind.html">DocMind</a></h3>
       <div class="meta">Solo project · Python · PWA + Android app · Hebrew &amp; English</div>
       <dl class="why"><div><dt>The purpose</dt><dd>Find the documents you need for any process, and help you get the ones that are missing.</dd></div><div><dt>The problem it solves</dt><dd>Paperwork is scattered across the phone under names like <code>IMG_2026….jpg</code>, and every office asks for something different.</dd></div><div><dt>Why it’s special</dt><dd>It reads and sorts documents in Hebrew and English on the device itself, so private papers never leave it.</dd></div></dl>
       <details><summary>Under the hood</summary><ul>
@@ -493,10 +494,10 @@
       </ul></details>
       <div class="tags"><span class="tag">OCR</span><span class="tag">Encryption</span><span class="tag">PWA</span><span class="tag">Android</span><span class="tag">FastAPI</span><span class="tag">~80 tests</span></div>
       <div class="links">
-        <a class="btn sm" href="https://yakov-ashgar27.github.io/DocMind/app/">▶ Open the app</a>
-        <a class="btn ghost sm" href="https://yakov-ashgar27.github.io/DocMind/DocMind.apk">Android APK</a>
-        <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/DocMind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> Code</a>
-      </div>
+          <a class="btn sm" href="docmind.html" aria-label="Explore DocMind">Explore the project</a>
+          <a class="btn ghost sm" href="https://yakov-ashgar27.github.io/DocMind/app/">▶ Try the demo</a>
+          <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/DocMind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> Code</a>
+        </div>
     </div>
   </article>
     </div>
@@ -505,10 +506,10 @@
     <div class="ghead"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M12.5 16V8M17 16v-6"/></svg></div><div><h3 id="g-biz">Smarter business decisions</h3><p>Turning messy numbers into a clear yes or no.</p></div></div>
     <div class="grid2">
   <article class="pcard">
-    <a class="media" href="demo/featureledger/" aria-label="Open the FeatureLedger live demo"><img src="img/projects/featureledger.webp" width="1600" height="1000" alt="FeatureLedger: feature P&amp;L ledger with the Token-Bleed Radar" loading="lazy"></a>
+    <a class="media" href="featureledger.html" aria-label="Explore FeatureLedger"><img src="img/projects/featureledger.webp" width="1600" height="1000" alt="FeatureLedger: feature P&amp;L ledger with the Token-Bleed Radar" loading="lazy"></a>
     <div class="body">
       <div class="eyebrow">SaaS product · FinOps for product teams</div>
-      <h3><a href="demo/featureledger/">FeatureLedger</a></h3>
+      <h3><a href="featureledger.html">FeatureLedger</a></h3>
       <div class="meta">Solo project · FastAPI · PostgreSQL 16 + pgvector · Next.js 15 · Docker</div>
       <dl class="why"><div><dt>The purpose</dt><dd>Give every product feature its own monthly profit and loss statement.</dd></div><div><dt>The problem it solves</dt><dd>Teams keep paying for features that hardly anyone uses, because nobody sees the full cost of effort, support, cloud and AI.</dd></div><div><dt>Why it’s special</dt><dd>It doesn’t stop at the report. It guides the team through a safe, reversible removal and opens the code cleanup request itself.</dd></div></dl>
       <details><summary>Under the hood</summary><ul>
@@ -518,16 +519,17 @@
       </ul></details>
       <div class="tags"><span class="tag">FastAPI</span><span class="tag">PostgreSQL RLS</span><span class="tag">pgvector</span><span class="tag">Next.js</span><span class="tag">LLM cost</span><span class="tag">170+ tests</span></div>
       <div class="links">
-        <a class="btn sm" href="demo/featureledger/">▶ Open the app</a>
-        <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/FeatureLedger-Feature-P-L-Safe-Deprecation-Radar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> Code</a>
-      </div>
+          <a class="btn sm" href="featureledger.html" aria-label="Explore FeatureLedger">Explore the project</a>
+          <a class="btn ghost sm" href="demo/featureledger/">▶ Try the demo</a>
+          <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/FeatureLedger-Feature-P-L-Safe-Deprecation-Radar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> Code</a>
+        </div>
     </div>
   </article>
 <article class="pcard">
-    <a class="media" href="https://yakov-ashgar27.github.io/PulsePort-Analytics/" aria-label="Open PulsePort Analytics"><img src="img/projects/pulseport.webp" width="1600" height="1000" alt="PulsePort Data Studio: ranked statistical insights from an uploaded e-commerce event log" loading="lazy"></a>
+    <a class="media" href="pulseport.html" aria-label="Explore PulsePort Analytics"><img src="img/projects/pulseport.webp" width="1600" height="1000" alt="PulsePort Data Studio: ranked statistical insights from an uploaded e-commerce event log" loading="lazy"></a>
     <div class="body">
       <div class="eyebrow">Data &amp; statistics · product analytics</div>
-      <h3><a href="https://yakov-ashgar27.github.io/PulsePort-Analytics/">PulsePort Analytics</a></h3>
+      <h3><a href="pulseport.html">PulsePort Analytics</a></h3>
       <div class="meta">Solo project · Python · FastAPI · SciPy · PostgreSQL · React · TypeScript</div>
       <dl class="why"><div><dt>The purpose</dt><dd>Turn product data and A/B tests into a clear GO or NO-GO decision.</dd></div><div><dt>The problem it solves</dt><dd>Teams ship “wins” that are only random noise, because the statistics behind them are hidden or skipped.</dd></div><div><dt>Why it’s special</dt><dd>It shows the statistical test behind every claim, tells you when to keep running, and your data stays in the browser.</dd></div></dl>
       <details><summary>Under the hood</summary><ul>
@@ -537,9 +539,10 @@
       </ul></details>
       <div class="tags"><span class="tag">Statistics</span><span class="tag">A/B testing</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">React</span><span class="tag">~80 tests</span></div>
       <div class="links">
-        <a class="btn sm" href="https://yakov-ashgar27.github.io/PulsePort-Analytics/">▶ Open the app</a>
-        <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/PulsePort-Analytics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> Code</a>
-      </div>
+          <a class="btn sm" href="pulseport.html" aria-label="Explore PulsePort Analytics">Explore the project</a>
+          <a class="btn ghost sm" href="https://yakov-ashgar27.github.io/PulsePort-Analytics/">▶ Try the demo</a>
+          <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/PulsePort-Analytics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> Code</a>
+        </div>
     </div>
   </article>
     </div>
@@ -548,10 +551,10 @@
     <div class="ghead"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l3-8 5 16 3-8h5"/></svg></div><div><h3 id="g-watch">Live monitoring</h3><p>Systems that watch in real time and say what went wrong.</p></div></div>
     <div class="grid2">
   <article class="pcard">
-      <a class="media" href="demo/wifi-doctor/" aria-label="Open the WiFi-Doctor live demo"><img src="img/projects/wifi-doctor.webp" width="1600" height="1000" alt="WiFi-Doctor dashboard diagnosing bufferbloat with 95% confidence" loading="lazy"></a>
+      <a class="media" href="wifi-doctor.html" aria-label="Explore WiFi-Doctor"><img src="img/projects/wifi-doctor.webp" width="1600" height="1000" alt="WiFi-Doctor dashboard diagnosing bufferbloat with 95% confidence" loading="lazy"></a>
       <div class="body">
         <div class="eyebrow">Networking · root cause analysis</div>
-        <h3><a href="demo/wifi-doctor/">WiFi-Doctor</a></h3>
+        <h3><a href="wifi-doctor.html">WiFi-Doctor</a></h3>
         <div class="meta">Python · FastAPI · asyncio · React · TypeScript · Docker</div>
         <dl class="why"><div><dt>The purpose</dt><dd>Tell you why the internet is slow, not just that it is.</dd></div><div><dt>The problem it solves</dt><dd>When a connection fails, it’s hard to know whether to blame the Wi-Fi, the provider or DNS.</dd></div><div><dt>Why it’s special</dt><dd>It checks each layer every 1.5 seconds, names the one that is failing with a confidence score, and suggests the fix.</dd></div></dl>
       <details><summary>Under the hood</summary><ul>
@@ -559,17 +562,18 @@
           <li>Validated on a real laptop: all 4 fault types diagnosed; 65 tests.</li>
         </ul></details>
         <div class="links">
-          <a class="btn sm" href="demo/wifi-doctor/">▶ Open the app</a>
+          <a class="btn sm" href="wifi-doctor.html" aria-label="Explore WiFi-Doctor">Explore the project</a>
+          <a class="btn ghost sm" href="demo/wifi-doctor/">▶ Try the demo</a>
           <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/wifi-doctor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> Code</a>
         </div>
         <p class="try-note">A browser cannot ping your router, so the demo runs the real RCA engine on a simulated home network. Try the <b>Chaos Simulation</b> buttons and the bufferbloat test.</p>
       </div>
     </article>
 <article class="pcard">
-      <a class="media" href="demo/guardstream/" aria-label="Open the GuardStream live demo"><img src="img/projects/guardstream.webp" width="1600" height="1000" alt="GuardStream SOC dashboard with live transaction verdicts" loading="lazy"></a>
+      <a class="media" href="guardstream.html" aria-label="Explore GuardStream"><img src="img/projects/guardstream.webp" width="1600" height="1000" alt="GuardStream SOC dashboard with live transaction verdicts" loading="lazy"></a>
       <div class="body">
         <div class="eyebrow">Real-time data · fraud detection</div>
-        <h3><a href="demo/guardstream/">GuardStream</a></h3>
+        <h3><a href="guardstream.html">GuardStream</a></h3>
         <div class="meta">FastAPI · Redis Streams · PostgreSQL · scikit-learn · React</div>
         <dl class="why"><div><dt>The purpose</dt><dd>Decide on every card transaction as it arrives: approve, review or block.</dd></div><div><dt>The problem it solves</dt><dd>Fraud has to be stopped within moments, without blocking honest customers along the way.</dd></div><div><dt>Why it’s special</dt><dd>It combines business rules with machine learning, decides in about 14 ms, and gives analysts a live dashboard.</dd></div></dl>
       <details><summary>Under the hood</summary><ul>
@@ -577,7 +581,8 @@
           <li>At-least-once streaming with replay and idempotent writes; one Docker command to run.</li>
         </ul></details>
         <div class="links">
-          <a class="btn sm" href="demo/guardstream/">▶ Open the app</a>
+          <a class="btn sm" href="guardstream.html" aria-label="Explore GuardStream">Explore the project</a>
+          <a class="btn ghost sm" href="demo/guardstream/">▶ Try the demo</a>
           <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/guardstream"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> Code</a>
         </div>
         <p class="try-note">Press <b>Trigger fraud burst</b> to send a wave of attacks, then review the flagged cases in the analyst queue.</p>
@@ -589,7 +594,7 @@
     <div class="ghead"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 4.8 6.300l-.8 3a2.500 2.500 0 0 1-4.300 1L15 15H9l-1.700 2.300a2.500 2.500 0 0 1-4.300-1l-.8-3A5 5 0 0 1 7 7zM8 10v3M6.500 11.500h3M16 11.500h.01"/></svg></div><div><h3 id="g-play">Games</h3><p>Because the best way to learn an algorithm is to be chased by it.</p></div></div>
     <div class="grid2">
   <article class="pcard">
-      <a class="media" href="the-map-lies.html" aria-label="The Map Lies case study"><img src="img/projects/the-map-lies.webp" width="1600" height="1000" alt="The Map Lies gameplay: dark dungeon lit by a lantern, with a minimap" loading="lazy"></a>
+      <a class="media" href="the-map-lies.html" aria-label="Explore The Map Lies"><img src="img/projects/the-map-lies.webp" width="1600" height="1000" alt="The Map Lies gameplay: dark dungeon lit by a lantern, with a minimap" loading="lazy"></a>
       <div class="body">
         <div class="eyebrow">Web game · puzzle-stealth</div>
         <h3><a href="the-map-lies.html">The Map Lies</a></h3>
@@ -600,14 +605,14 @@
           <li>A validator that proves every level is solvable without guessing – checked on 500 generated levels.</li>
         </ul></details>
         <div class="links">
-          <a class="btn sm" href="https://yakov-ashgar27.github.io/the-map-lies/">▶ Play</a>
-          <a class="btn ghost sm" href="the-map-lies.html">Case study</a>
+          <a class="btn sm" href="the-map-lies.html" aria-label="Explore The Map Lies">Explore the project</a>
+          <a class="btn ghost sm" href="https://yakov-ashgar27.github.io/the-map-lies/">▶ Play the game</a>
           <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/the-map-lies"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> Code</a>
         </div>
       </div>
     </article>
 <article class="pcard">
-      <a class="media" href="play/bomberman/" aria-label="Play Bomberman in the browser"><img src="img/projects/bomberman.webp" width="1600" height="1000" alt="Bomberman in the browser: level 1 with flames, a power-up and enemies" loading="lazy"></a>
+      <a class="media" href="bomberman.html" aria-label="Explore Bomberman"><img src="img/projects/bomberman.webp" width="1600" height="1000" alt="Bomberman in the browser: level 1 with flames, a power-up and enemies" loading="lazy"></a>
       <div class="body">
         <div class="eyebrow">Software engineering course</div>
         <h3><a href="bomberman.html">Bomberman</a></h3>
@@ -618,8 +623,8 @@
           <li>84 automated tests, about 95% coverage of the logic code, plus a full SRS.</li>
         </ul></details>
         <div class="links">
-          <a class="btn sm" href="play/bomberman/">▶ Play</a>
-          <a class="btn ghost sm" href="bomberman.html">Case study</a>
+          <a class="btn sm" href="bomberman.html" aria-label="Explore Bomberman">Explore the project</a>
+          <a class="btn ghost sm" href="play/bomberman/">▶ Play the game</a>
           <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/Bomberman"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> Code</a>
         </div>
       </div>
