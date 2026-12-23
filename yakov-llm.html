@@ -295,7 +295,7 @@
   <div class="facts">
     <div class="fact"><div class="k">Type</div><div class="v">AI assistant · RAG</div></div>
     <div class="fact"><div class="k">Stack</div><div class="v">Python · JavaScript · LLM APIs</div></div>
-    <div class="fact"><div class="k">Knows</div><div class="v">Every repo on my GitHub, 600+ passages</div></div>
+    <div class="fact"><div class="k">Knows</div><div class="v">Every public repo on my GitHub, 8,000+ passages</div></div>
     <div class="fact"><div class="k">Running cost</div><div class="v">$0 (free tiers)</div></div>
   </div>
 
@@ -330,7 +330,7 @@
   </div>
 
   <h2>a search engine from scratch</h2>
-  <p>I could have used a vector database and an embedding model. For about 7,000 passages full of exact identifiers like <code>find_path_step</code> or <code>RBAC</code>, plain keyword ranking is faster, needs no model download, and is easy to explain. The interesting part was making it understand both of my languages:</p>
+  <p>I could have used a vector database and an embedding model. For about 8,000 passages full of exact identifiers like <code>find_path_step</code> or <code>RBAC</code>, plain keyword ranking is faster, needs no model download, and is easy to explain. The interesting part was making it understand both of my languages:</p>
   <div class="role">
     <div class="r"><b>Code-aware</b><span><code>findPathStep</code> also counts as <i>find</i>, <i>path</i> and <i>step</i>, and <code>chase_range</code> as <i>chase</i> and <i>range</i>.</span></div>
     <div class="r"><b>Hebrew-aware</b><span>Hebrew glues words together: “והאויבים” also searches for “האויבים” and “אויבים”.</span></div>
@@ -376,12 +376,12 @@ score += idf(term) * tf * (K1 + 1) / (tf + K1 * (1 - B + B * length / avg_length
   </div>
 
   <h2>measured, not guessed</h2>
-  <p>I wrote 38 questions with known answers, 20 in Hebrew and 18 in English, and score the search over all 11 projects on every change. A question is a hit when the file that holds the answer is in the top five results.</p>
+  <p>I wrote 38 questions with known answers, 20 in Hebrew and 18 in English, and score the search over all my public repositories on every change. A question is a hit when the file that holds the answer is in the top five results.</p>
   <div class="stats" style="margin-top:0">
     <div class="stat"><div class="n">95%</div><div class="l">of questions find the right file in the top 5 (67% on three hidden sets never used for tuning)</div></div>
     <div class="stat"><div class="n">75→95%</div><div class="l">Hebrew questions, before and after the bilingual glossary</div></div>
-    <div class="stat"><div class="n">&lt;1 ms</div><div class="l">per search, in Python or in the browser</div></div>
-    <div class="stat"><div class="n">77</div><div class="l">automated tests, plus a regression guard that fails CI if any measured score drops</div></div>
+    <div class="stat"><div class="n">~5 ms</div><div class="l">per search in the project’s own benchmark</div></div>
+    <div class="stat"><div class="n">120+</div><div class="l">automated tests, plus a regression guard that fails CI if any measured score drops</div></div>
   </div>
   <ul class="plain" style="margin-top:14px">
     <li><b>Root-cause investigation (3.1)</b>: for a bug report it follows the error from entry point to the line and condition that raises it, ranks hypotheses with evidence and a check for each, and gives a verdict decided by the code: proven, most likely, or not enough evidence. On a 105-question hidden set the right evidence was found for 95% (was 89.5%), architecture recall went from 50% to 85%, and proven origins were right 13 of 14 times. <a href="https://github.com/yakov-ashgar27/yakov.LLM/blob/main/docs/YAKOV_LLM_3_1_ROOT_CAUSE_REPORT.md">Report, including what got worse</a>.</li>
