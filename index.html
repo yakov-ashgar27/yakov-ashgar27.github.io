@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yakov Ashgar | Information Systems & AI</title>
-<meta name="description" content="Yakov Ashgar (יעקב אשגר) – Information Systems student, AI specialization, University of Haifa. Projects: FitVision AI, FeatureLedger, DocMind, PulsePort Analytics, WiFi-Doctor, GuardStream, yakov.LLM, The Map Lies, Bomberman. Systems analysis, project management, Python, SQL, React. Former combat commander.">
+<meta name="description" content="Yakov Ashgar (יעקב אשגר) – Information Systems student, AI specialization, University of Haifa. Projects: NexusGrid AI (in development), FitVision AI, FeatureLedger, DocMind, PulsePort Analytics, WiFi-Doctor, GuardStream, yakov.LLM, The Map Lies, Bomberman. Systems analysis, project management, Python, SQL, React. Former combat commander.">
 <meta name="author" content="Yakov Ashgar">
 <link rel="canonical" href="https://yakov-ashgar27.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Yakov Ashgar | Information Systems & AI">
-<meta property="og:description" content="Yakov Ashgar (יעקב אשגר) – Information Systems student, AI specialization, University of Haifa. Projects: FitVision AI, FeatureLedger, DocMind, PulsePort Analytics, WiFi-Doctor, GuardStream, yakov.LLM, The Map Lies, Bomberman. Systems analysis, project management, Python, SQL, React. Former combat commander.">
+<meta property="og:description" content="Yakov Ashgar (יעקב אשגר) – Information Systems student, AI specialization, University of Haifa. Projects: NexusGrid AI (in development), FitVision AI, FeatureLedger, DocMind, PulsePort Analytics, WiFi-Doctor, GuardStream, yakov.LLM, The Map Lies, Bomberman. Systems analysis, project management, Python, SQL, React. Former combat commander.">
 <meta property="og:url" content="https://yakov-ashgar27.github.io/">
 <meta property="og:site_name" content="Yakov Ashgar">
 <meta property="og:image" content="https://yakov-ashgar27.github.io/photo.jpg">
@@ -293,6 +293,70 @@
   .nextp small { display: block; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
   @media (max-width: 680px) { .nextp { grid-template-columns: 1fr; } }
   svg.level { image-rendering: pixelated; }
+
+  /* ---------- flagship: NexusGrid AI ---------- */
+  .nx { position: relative; color: #e8f3f7; background: radial-gradient(120% 90% at 80% 0%, #0f3444 0%, #081a25 48%, #050f17 100%); border: 1px solid #17404f; border-radius: 22px; overflow: hidden; box-shadow: 0 24px 60px rgba(5,20,30,.35); margin: 0 0 12px; }
+  .nx-top { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; }
+  .nx-copy { padding: 34px 8px 24px 34px; }
+  .nx .eyebrow { color: #6fd6ef; }
+  .nx h3 { font-size: 2.5rem; font-weight: 300; margin: 6px 0 10px; line-height: 1.08; letter-spacing: -.02em; }
+  .nx h3 a { color: #fff; } .nx h3 b { font-weight: 700; }
+  .nx .promise { font-size: 1.16rem; font-weight: 400; line-height: 1.5; margin: 0 0 12px; }
+  .nx .promise em { font-style: normal; color: #ffb27a; } .nx .promise i { font-style: normal; color: #6ee7b7; }
+  .nx-copy > p.more { color: #a9c3ce; font-size: 15px; }
+  .nx .btn { background: #6fd6ef; border-color: #6fd6ef; color: #04212c; }
+  .nx-scene { min-width: 0; }
+  .nx-scene canvas { display: block; width: 100%; height: 350px; }
+  .nx-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 0 20px 8px; }
+  .nx-steps button { font: inherit; font-size: 13px; font-weight: 500; color: #8fb0bd; background: rgba(255,255,255,.04); border: 1px solid #1c4757; border-radius: 9px; padding: 7px 4px; cursor: pointer; transition: background .3s, color .3s, border-color .3s; }
+  .nx-steps button.on { color: #04212c; background: #6fd6ef; border-color: #6fd6ef; }
+  .nx-steps button.on[data-stage="1"], .nx-steps button.on[data-stage="2"] { background: #ff9d5c; border-color: #ff9d5c; }
+  .nx-steps button.on[data-stage="3"] { background: #34d399; border-color: #34d399; }
+  .nx-cap { font-size: 12px; color: #84a4b1; margin: 0; padding: 0 20px 16px; text-align: center; }
+  .nx-why { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #17404f; background: rgba(0,0,0,.18); }
+  .nx-why > div { padding: 18px 22px 20px 34px; } .nx-why > div + div { border-left: 1px solid #17404f; padding-left: 22px; }
+  .nx-why b { display: block; color: #6fd6ef; font-size: 14px; margin-bottom: 4px; } .nx-why p { margin: 0; font-size: 15px; color: #d3e4ea; }
+  .nx-foot { border-top: 1px solid #17404f; padding: 14px 34px; font-size: 14px; color: #a9c3ce; }
+  .nx-foot b { color: #fff; }
+  @media (max-width: 820px) {
+    .nx-top, .nx-why { grid-template-columns: 1fr; } .nx-copy { padding: 26px 20px 4px; } .nx h3 { font-size: 2rem; }
+    .nx-scene canvas { height: 270px; } .nx-why > div, .nx-why > div + div { padding: 14px 20px; } .nx-why > div + div { border-left: 0; border-top: 1px solid #17404f; }
+    .nx-steps { padding: 0 12px 8px; } .nx-foot { padding: 14px 20px; }
+  }
+
+  /* ---------- topics ---------- */
+  .g-ai { --g: #7c3aed; } .g-biz { --g: #0f766e; } .g-watch { --g: #c2410c; } .g-play { --g: #be185d; }
+  :root[data-theme="dark"] .g-ai { --g: #b69cff; } :root[data-theme="dark"] .g-biz { --g: #4fd1c0; } :root[data-theme="dark"] .g-watch { --g: #ff9d66; } :root[data-theme="dark"] .g-play { --g: #ff8fc0; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .g-ai { --g: #b69cff; } :root:not([data-theme="light"]) .g-biz { --g: #4fd1c0; } :root:not([data-theme="light"]) .g-watch { --g: #ff9d66; } :root:not([data-theme="light"]) .g-play { --g: #ff8fc0; }
+  }
+  .picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 34px 0 0; }
+  .picker button { font: inherit; font-size: 15px; font-weight: 500; color: var(--text); background: var(--bg); border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 16px; cursor: pointer; transition: border-color .2s, background .2s, color .2s, transform .15s; }
+  .picker button:hover { border-color: var(--g, var(--accent)); transform: translateY(-1px); }
+  .picker button[aria-pressed="true"] { background: var(--g, var(--accent)); border-color: var(--g, var(--accent)); color: var(--bg); }
+  .picker .dice { border-style: dashed; color: var(--accent); }
+  .group { margin-top: 44px; } .group[hidden] { display: none; }
+  .ghead { display: flex; gap: 14px; align-items: center; margin-bottom: 16px; }
+  .ghead .ico { flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; color: var(--g); background: color-mix(in srgb, var(--g) 13%, transparent); }
+  .ghead .ico svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .ghead h3 { font-size: 1.35rem; font-weight: 700; margin: 0; } .ghead p { margin: 0; color: var(--muted); font-size: 15px; }
+  .group .grid2 { margin-top: 0; }
+  .group .pcard:hover { border-color: var(--g); transform: translateY(-4px); }
+  .group .pcard .eyebrow { color: var(--g); }
+  .group .pcard.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; }
+  .group .pcard.wide .media { aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line); background: #edf1f7; }
+  .group .pcard.wide .media img { object-fit: contain; object-position: center; }
+  @media (max-width: 820px) { .group .pcard.wide { display: flex; } .group .pcard.wide .media { aspect-ratio: 16/10; border-right: 0; border-bottom: 1px solid var(--line); } }
+  .why { margin: 4px 0 12px; display: grid; gap: 9px; }
+  .why div { font-size: 15px; line-height: 1.5; }
+  .why dt { font-weight: 700; font-size: 13px; color: var(--g); } .why dd { margin: 0; }
+  .pcard details { margin: 0 0 14px; } .pcard summary { cursor: pointer; font-size: 14px; font-weight: 500; color: var(--g); }
+  .pcard.hit { outline: 3px solid var(--g); outline-offset: 4px; }
+  .picker button:focus-visible, .nx-steps button:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) { .group .pcard { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; } @keyframes rise { from { opacity: .25; translate: 0 34px; } } }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .pcard, .btn, .picker button { transition: none; } }
 </style>
 </head>
 <body>
@@ -326,7 +390,7 @@
   </section>
 
   <div class="stats">
-    <div class="stat"><div class="n">9</div><div class="l">complete projects, all public on GitHub</div></div>
+    <div class="stat"><div class="n">9</div><div class="l">complete projects, all public on GitHub, and a tenth in development</div></div>
     <div class="stat"><div class="n">500+</div><div class="l">automated tests written across them</div></div>
     <div class="stat"><div class="n">9/9</div><div class="l">open live in your browser, no sign-up needed</div></div>
     <div class="stat"><div class="n">17</div><div class="l">tables in the FitVision AI database I designed</div></div>
@@ -348,22 +412,43 @@
   </div>
 
   <!-- PROJECTS -->
-  <h2 id="projects">projects <span class="count">9</span></h2>
-  <p class="legend">Every project opens live in your browser, no sign-up. Each card also links to its code.</p>
+  <h2 id="projects">projects <span class="count">9 live + 1 in development</span></h2>
+  <article class="nx" id="nexusgrid">
+    <div class="nx-top">
+      <div class="nx-copy">
+        <div class="eyebrow">Flagship · in development</div>
+        <h3><a href="nexusgrid.html"><b>NexusGrid</b> AI</a></h3>
+        <p class="promise">Find the <em>energy a data centre wastes</em>, and <i>prove what was saved</i>.</p>
+        <p class="more">My biggest project so far: an analytics platform for data-centre energy, cooling and computing capacity. It spots problems, forecasts what is coming, tests a change in simulation, and reports the result to management.</p>
+        <div class="links"><a class="btn" href="nexusgrid.html">Explore the project</a></div>
+      </div>
+      <div class="nx-scene">
+        <canvas role="img" aria-label="Animated illustration of a data hall: a hot spot appears among the server racks, is found, a change is simulated, and the area returns to normal"></canvas>
+        <div class="nx-steps"><button type="button" data-stage="0">Read</button><button type="button" data-stage="1">Find</button><button type="button" data-stage="2">Simulate</button><button type="button" data-stage="3">Verify</button></div>
+        <p class="nx-cap">Illustration of the idea, not a product screenshot</p>
+      </div>
+    </div>
+    <div class="nx-why"><div><b>The purpose</b><p>Show the people who run a data centre where energy and cooling are being wasted, what that costs, and what to do about it.</p></div><div><b>The problem it solves</b><p>Sites already collect mountains of sensor data, but it mostly feeds alarms and dashboards. Savings are often claimed rather than measured.</p></div><div><b>Why it’s special</b><p>It closes the loop: after a change is made, it checks whether the saving really happened. And it only reads data. It never touches the equipment.</p></div></div>
+    <div class="nx-foot"><b>Where it stands:</b> the core product runs locally and passes 700+ automated tests, on synthetic data only. It has not been connected to a real site yet, and the code is private.</div>
+  </article>
 
-  <div class="grid2 projects-grid">
-  <article class="pcard">
+  <div class="picker" role="group" aria-label="Choose a topic"><button type="button" data-pick="all" aria-pressed="true">Everything</button><button type="button" class="g-ai" data-pick="ai" aria-pressed="false">Personal AI assistants</button><button type="button" class="g-biz" data-pick="biz" aria-pressed="false">Smarter business decisions</button><button type="button" class="g-watch" data-pick="watch" aria-pressed="false">Live monitoring</button><button type="button" class="g-play" data-pick="play" aria-pressed="false">Games</button><button type="button" class="dice" id="surprise">Surprise me</button></div>
+  <p class="legend" style="margin:14px 0 0">These nine all open live in your browser, no sign-up. Each card also links to its code.</p>
+  <section class="group g-ai" data-group="ai" aria-labelledby="g-ai">
+    <div class="ghead"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M5 9h14v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM9 13v2M15 13v2M2.5 13v3M21.5 13v3"/></svg></div><div><h3 id="g-ai">Personal AI assistants</h3><p>A coach, a guide and an organiser that work for one person: you.</p></div></div>
+    <div class="grid2">
+  <article class="pcard wide">
     <a class="media" href="fitness-tracker.html" aria-label="FitVision AI case study"><img src="img/projects/fitvision.webp" width="1600" height="1000" alt="FitVision AI app screens: live workout with skeleton overlay, camera setup, home" loading="lazy"></a>
     <div class="body">
       <div class="eyebrow">Final project · featured</div>
-      <h3><a href="fitness-tracker.html">FitVision AI</a> <span class="badge live">Live</span></h3>
+      <h3><a href="fitness-tracker.html">FitVision AI</a></h3>
       <div class="meta">University of Haifa · team of 4 · my role: lead full-stack developer</div>
-      <p>A web information system that sees the trainee through the phone camera, coaches exercise technique in real time, and turns every set into an analytical progress report for the trainer. Video never leaves the phone.</p>
-      <ul>
+      <dl class="why"><div><dt>The purpose</dt><dd>Give every trainee a coach that watches their technique, and every trainer a clear progress report.</dd></div><div><dt>The problem it solves</dt><dd>People who train alone get no feedback on their form, and trainers can’t see what happens between sessions.</dd></div><div><dt>Why it’s special</dt><dd>It corrects you live through an ordinary phone camera, and the video never leaves the phone.</dd></div></dl>
+      <details><summary>Under the hood</summary><ul>
         <li>Designed the architecture, DFD, ERD and a normalized <b>17-table SQL Server</b> schema.</li>
         <li>Built the <b>FastAPI</b> server with JWT and role-based access control.</li>
         <li>Built the reports engine: trends, alerts, RTL PDF and Excel export.</li>
-      </ul>
+      </ul></details>
       <div class="tags"><span class="tag">React</span><span class="tag">MediaPipe</span><span class="tag">FastAPI</span><span class="tag">SQL Server</span><span class="tag">Redis</span><span class="tag">66 tests</span></div>
       <div class="links">
         <a class="btn sm" href="https://fitvision-ai-naoj.onrender.com">▶ Open the app</a>
@@ -373,20 +458,19 @@
       <p class="try-note">Demo login: trainer <code>trainer@fitvision.app</code> or trainee <code>trainee@fitvision.app</code>, password <code>Demo1234!</code> · The free server sleeps when idle, so the first load takes about 30 seconds.</p>
     </div>
   </article>
-
-  <article class="pcard">
+<article class="pcard">
     <a class="media" href="yakov-llm.html" aria-label="yakov.LLM case study"><img src="img/projects/yakov-llm.webp" width="1600" height="1000" alt="yakov.LLM home screen: ask about any of my projects" loading="lazy"></a>
     <div class="body">
       <div class="eyebrow">AI project · retrieval-augmented generation</div>
-      <h3><a href="yakov-llm.html">yakov.LLM</a> <span class="badge live">Live</span></h3>
+      <h3><a href="yakov-llm.html">yakov.LLM</a></h3>
       <div class="meta">Solo project, with Claude as pair programmer · Python · JavaScript · LLM APIs</div>
-      <p>An AI assistant that has read every project in my GitHub account. Ask it about the code or the design decisions, and each claim in the answer links to the exact file and lines. When I push a change or add a project, it re-indexes itself.</p>
-      <ul>
+      <dl class="why"><div><dt>The purpose</dt><dd>Let anyone ask questions about my projects and get a real answer in seconds.</dd></div><div><dt>The problem it solves</dt><dd>Nobody has time to read a whole GitHub account, and AI answers are hard to trust without a source.</dd></div><div><dt>Why it’s special</dt><dd>Every claim links to the exact file and lines. I wrote the search engine from scratch, and it understands Hebrew and code.</dd></div></dl>
+      <details><summary>Under the hood</summary><ul>
         <li>Wrote the <b>BM25 search engine</b> from scratch, with a tokenizer for both Hebrew and code. It finds the right file in the top 5 for <b>95%</b> of 38 test questions.</li>
         <li>Built a <b>knowledge graph</b> of the code (16k relations, each with file-and-line evidence) for <b>impact analysis</b> ("what breaks if I change this?"), plus a <b>proactive scan</b> that finds and tracks problems across all projects.</li>
         <li>Built <b>incremental GitHub sync</b> through polling, a webhook and a scheduled Action. Only the repos that changed are re-indexed, without downtime.</li>
         <li>Ported the same engine to JavaScript for a serverless demo, with a test that keeps both runtimes' results identical.</li>
-      </ul>
+      </ul></details>
       <div class="tags"><span class="tag">RAG</span><span class="tag">BM25</span><span class="tag">LLM APIs</span><span class="tag">SSE streaming</span><span class="tag">GitHub Actions</span><span class="tag">63 tests</span></div>
       <div class="links">
         <a class="btn sm" href="https://yakov-ashgar27.github.io/yakov.LLM/">▶ Open the app</a>
@@ -395,39 +479,18 @@
       </div>
     </div>
   </article>
-
-  <article class="pcard">
-    <a class="media" href="demo/featureledger/" aria-label="Open the FeatureLedger live demo"><img src="img/projects/featureledger.webp" width="1600" height="1000" alt="FeatureLedger: feature P&amp;L ledger with the Token-Bleed Radar" loading="lazy"></a>
-    <div class="body">
-      <div class="eyebrow">SaaS product · FinOps for product teams</div>
-      <h3><a href="demo/featureledger/">FeatureLedger</a> <span class="badge live">Live</span></h3>
-      <div class="meta">Solo project · FastAPI · PostgreSQL 16 + pgvector · Next.js 15 · Docker</div>
-      <p>Gives every product feature a monthly profit &amp; loss statement – engineering effort from Git, support load, cloud and LLM spend against usage and ARR – then turns a "zombie" verdict into a guarded, reversible deletion workflow that drives the feature flag and opens the dead-code PR itself.</p>
-      <ul>
-        <li><b>Token-Bleed Radar:</b> AI gross margin per feature, flags features whose LLM tokens eat the revenue.</li>
-        <li><b>Safe Sunset:</b> guarded state machine with hash-chained audit, flag control and automated cleanup PRs; Zombie-Guard comments on pull requests.</li>
-        <li>Multi-tenant with Postgres Row-Level Security, OIDC SSO and RBAC; five sandbox connectors (Stripe, Jira, PostHog, Zendesk, AWS).</li>
-      </ul>
-      <div class="tags"><span class="tag">FastAPI</span><span class="tag">PostgreSQL RLS</span><span class="tag">pgvector</span><span class="tag">Next.js</span><span class="tag">LLM cost</span><span class="tag">~150 tests</span></div>
-      <div class="links">
-        <a class="btn sm" href="demo/featureledger/">▶ Open the app</a>
-        <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/FeatureLedger-Feature-P-L-Safe-Deprecation-Radar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> Code</a>
-      </div>
-    </div>
-  </article>
-
-  <article class="pcard">
+<article class="pcard">
     <a class="media" href="https://yakov-ashgar27.github.io/DocMind/" aria-label="DocMind website"><img src="img/projects/docmind.webp" width="1600" height="1000" alt="DocMind assistant on desktop finding an identity card and proof of enrollment" loading="lazy"></a>
     <div class="body">
       <div class="eyebrow">Mobile app · personal document assistant</div>
-      <h3><a href="https://yakov-ashgar27.github.io/DocMind/">DocMind</a> <span class="badge live">Live</span></h3>
+      <h3><a href="https://yakov-ashgar27.github.io/DocMind/">DocMind</a></h3>
       <div class="meta">Solo project · Python · PWA + Android app · Hebrew &amp; English</div>
-      <p>Tell it what you need – it finds the documents you have, remembers what each process requires, and helps you get what is missing. Runs as an installable web app, an Android app that scans the whole phone, or a self-hosted server.</p>
-      <ul>
+      <dl class="why"><div><dt>The purpose</dt><dd>Find the documents you need for any process, and help you get the ones that are missing.</dd></div><div><dt>The problem it solves</dt><dd>Paperwork is scattered across the phone under names like <code>IMG_2026….jpg</code>, and every office asks for something different.</dd></div><div><dt>Why it’s special</dt><dd>It reads and sorts documents in Hebrew and English on the device itself, so private papers never leave it.</dd></div></dl>
+      <details><summary>Under the hood</summary><ul>
         <li>On-device Hebrew/English OCR and classification into 30 document types, with smart names for files like <code>IMG_2026….jpg</code>.</li>
         <li>Documents never leave the device: AES-256-GCM per-file keys, PIN-protected vault (RSA-3072), two-step verification.</li>
         <li>Phone and server editions share one knowledge base, and CI checks they classify identically.</li>
-      </ul>
+      </ul></details>
       <div class="tags"><span class="tag">OCR</span><span class="tag">Encryption</span><span class="tag">PWA</span><span class="tag">Android</span><span class="tag">FastAPI</span><span class="tag">~80 tests</span></div>
       <div class="links">
         <a class="btn sm" href="https://yakov-ashgar27.github.io/DocMind/app/">▶ Open the app</a>
@@ -436,19 +499,42 @@
       </div>
     </div>
   </article>
-
+    </div>
+  </section>
+  <section class="group g-biz" data-group="biz" aria-labelledby="g-biz">
+    <div class="ghead"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M12.5 16V8M17 16v-6"/></svg></div><div><h3 id="g-biz">Smarter business decisions</h3><p>Turning messy numbers into a clear yes or no.</p></div></div>
+    <div class="grid2">
   <article class="pcard">
+    <a class="media" href="demo/featureledger/" aria-label="Open the FeatureLedger live demo"><img src="img/projects/featureledger.webp" width="1600" height="1000" alt="FeatureLedger: feature P&amp;L ledger with the Token-Bleed Radar" loading="lazy"></a>
+    <div class="body">
+      <div class="eyebrow">SaaS product · FinOps for product teams</div>
+      <h3><a href="demo/featureledger/">FeatureLedger</a></h3>
+      <div class="meta">Solo project · FastAPI · PostgreSQL 16 + pgvector · Next.js 15 · Docker</div>
+      <dl class="why"><div><dt>The purpose</dt><dd>Give every product feature its own monthly profit and loss statement.</dd></div><div><dt>The problem it solves</dt><dd>Teams keep paying for features that hardly anyone uses, because nobody sees the full cost of effort, support, cloud and AI.</dd></div><div><dt>Why it’s special</dt><dd>It doesn’t stop at the report. It guides the team through a safe, reversible removal and opens the code cleanup request itself.</dd></div></dl>
+      <details><summary>Under the hood</summary><ul>
+        <li><b>Token-Bleed Radar:</b> AI gross margin per feature, flags features whose LLM tokens eat the revenue.</li>
+        <li><b>Safe Sunset:</b> guarded state machine with hash-chained audit, flag control and automated cleanup PRs; Zombie-Guard comments on pull requests.</li>
+        <li>Multi-tenant with Postgres Row-Level Security, OIDC SSO and RBAC; five sandbox connectors (Stripe, Jira, PostHog, Zendesk, AWS).</li>
+      </ul></details>
+      <div class="tags"><span class="tag">FastAPI</span><span class="tag">PostgreSQL RLS</span><span class="tag">pgvector</span><span class="tag">Next.js</span><span class="tag">LLM cost</span><span class="tag">~150 tests</span></div>
+      <div class="links">
+        <a class="btn sm" href="demo/featureledger/">▶ Open the app</a>
+        <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/FeatureLedger-Feature-P-L-Safe-Deprecation-Radar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> Code</a>
+      </div>
+    </div>
+  </article>
+<article class="pcard">
     <a class="media" href="https://yakov-ashgar27.github.io/PulsePort-Analytics/" aria-label="Open PulsePort Analytics"><img src="img/projects/pulseport.webp" width="1600" height="1000" alt="PulsePort Data Studio: ranked statistical insights from an uploaded e-commerce event log" loading="lazy"></a>
     <div class="body">
       <div class="eyebrow">Data &amp; statistics · product analytics</div>
-      <h3><a href="https://yakov-ashgar27.github.io/PulsePort-Analytics/">PulsePort Analytics</a> <span class="badge live">Live</span></h3>
+      <h3><a href="https://yakov-ashgar27.github.io/PulsePort-Analytics/">PulsePort Analytics</a></h3>
       <div class="meta">Solo project · Python · FastAPI · SciPy · PostgreSQL · React · TypeScript</div>
-      <p>Statistically rigorous analytics for funnels, A/B tests and AI-model evaluations on your own data. It shows the statistical test behind every claim and gives a clear GO / NO-GO verdict – and your data never leaves the browser.</p>
-      <ul>
+      <dl class="why"><div><dt>The purpose</dt><dd>Turn product data and A/B tests into a clear GO or NO-GO decision.</dd></div><div><dt>The problem it solves</dt><dd>Teams ship “wins” that are only random noise, because the statistics behind them are hidden or skipped.</dd></div><div><dt>Why it’s special</dt><dd>It shows the statistical test behind every claim, tells you when to keep running, and your data stays in the browser.</dd></div></dl>
+      <details><summary>Under the hood</summary><ul>
         <li>Flags a "+2.9% win" with <b>p = 0.18</b> as KEEP RUNNING (63% power) instead of shipping noise.</li>
         <li>A <b>SciPy</b> engine on the server and a <b>TypeScript</b> port in the browser that agree in 22 parity test groups.</li>
         <li>Data Studio: upload an event log and get ranked, segment-level insights.</li>
-      </ul>
+      </ul></details>
       <div class="tags"><span class="tag">Statistics</span><span class="tag">A/B testing</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">React</span><span class="tag">~80 tests</span></div>
       <div class="links">
         <a class="btn sm" href="https://yakov-ashgar27.github.io/PulsePort-Analytics/">▶ Open the app</a>
@@ -456,18 +542,22 @@
       </div>
     </div>
   </article>
-
-    <article class="pcard">
+    </div>
+  </section>
+  <section class="group g-watch" data-group="watch" aria-labelledby="g-watch">
+    <div class="ghead"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l3-8 5 16 3-8h5"/></svg></div><div><h3 id="g-watch">Live monitoring</h3><p>Systems that watch in real time and say what went wrong.</p></div></div>
+    <div class="grid2">
+  <article class="pcard">
       <a class="media" href="demo/wifi-doctor/" aria-label="Open the WiFi-Doctor live demo"><img src="img/projects/wifi-doctor.webp" width="1600" height="1000" alt="WiFi-Doctor dashboard diagnosing bufferbloat with 95% confidence" loading="lazy"></a>
       <div class="body">
         <div class="eyebrow">Networking · root cause analysis</div>
-        <h3><a href="demo/wifi-doctor/">WiFi-Doctor</a> <span class="badge live">Live</span></h3>
+        <h3><a href="demo/wifi-doctor/">WiFi-Doctor</a></h3>
         <div class="meta">Python · FastAPI · asyncio · React · TypeScript · Docker</div>
-        <p>Probes Wi-Fi, ISP and DNS every 1.5 s, names the layer that is failing, and gives a confidence score and the fix.</p>
-        <ul>
+        <dl class="why"><div><dt>The purpose</dt><dd>Tell you why the internet is slow, not just that it is.</dd></div><div><dt>The problem it solves</dt><dd>When a connection fails, it’s hard to know whether to blame the Wi-Fi, the provider or DNS.</dd></div><div><dt>Why it’s special</dt><dd>It checks each layer every 1.5 seconds, names the one that is failing with a confidence score, and suggests the fix.</dd></div></dl>
+      <details><summary>Under the hood</summary><ul>
           <li>Adaptive z-score baselines per hop, Wi-Fi signal readings and a real bufferbloat test.</li>
           <li>Validated on a real laptop: all 4 fault types diagnosed; 65 tests.</li>
-        </ul>
+        </ul></details>
         <div class="links">
           <a class="btn sm" href="demo/wifi-doctor/">▶ Open the app</a>
           <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/wifi-doctor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> Code</a>
@@ -475,18 +565,17 @@
         <p class="try-note">A browser cannot ping your router, so the demo runs the real RCA engine on a simulated home network. Try the <b>Chaos Simulation</b> buttons and the bufferbloat test.</p>
       </div>
     </article>
-
-    <article class="pcard">
+<article class="pcard">
       <a class="media" href="demo/guardstream/" aria-label="Open the GuardStream live demo"><img src="img/projects/guardstream.webp" width="1600" height="1000" alt="GuardStream SOC dashboard with live transaction verdicts" loading="lazy"></a>
       <div class="body">
         <div class="eyebrow">Real-time data · fraud detection</div>
-        <h3><a href="demo/guardstream/">GuardStream</a> <span class="badge live">Live</span></h3>
+        <h3><a href="demo/guardstream/">GuardStream</a></h3>
         <div class="meta">FastAPI · Redis Streams · PostgreSQL · scikit-learn · React</div>
-        <p>Scores every card transaction as it arrives – approve, review or block – with business rules plus an Isolation Forest, and a live dashboard for analysts.</p>
-        <ul>
+        <dl class="why"><div><dt>The purpose</dt><dd>Decide on every card transaction as it arrives: approve, review or block.</dd></div><div><dt>The problem it solves</dt><dd>Fraud has to be stopped within moments, without blocking honest customers along the way.</dd></div><div><dt>Why it’s special</dt><dd>It combines business rules with machine learning, decides in about 14 ms, and gives analysts a live dashboard.</dd></div></dl>
+      <details><summary>Under the hood</summary><ul>
           <li>Flags ~98% of simulated fraud with ~1.2% false positives, in ~14 ms per decision.</li>
           <li>At-least-once streaming with replay and idempotent writes; one Docker command to run.</li>
-        </ul>
+        </ul></details>
         <div class="links">
           <a class="btn sm" href="demo/guardstream/">▶ Open the app</a>
           <a class="btn ghost sm" href="https://github.com/yakov-ashgar27/guardstream"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg> Code</a>
@@ -494,18 +583,22 @@
         <p class="try-note">Press <b>Trigger fraud burst</b> to send a wave of attacks, then review the flagged cases in the analyst queue.</p>
       </div>
     </article>
-
-    <article class="pcard">
+    </div>
+  </section>
+  <section class="group g-play" data-group="play" aria-labelledby="g-play">
+    <div class="ghead"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 4.8 6.300l-.8 3a2.500 2.500 0 0 1-4.300 1L15 15H9l-1.700 2.300a2.500 2.500 0 0 1-4.300-1l-.8-3A5 5 0 0 1 7 7zM8 10v3M6.500 11.500h3M16 11.500h.01"/></svg></div><div><h3 id="g-play">Games</h3><p>Because the best way to learn an algorithm is to be chased by it.</p></div></div>
+    <div class="grid2">
+  <article class="pcard">
       <a class="media" href="the-map-lies.html" aria-label="The Map Lies case study"><img src="img/projects/the-map-lies.webp" width="1600" height="1000" alt="The Map Lies gameplay: dark dungeon lit by a lantern, with a minimap" loading="lazy"></a>
       <div class="body">
         <div class="eyebrow">Web game · puzzle-stealth</div>
-        <h3><a href="the-map-lies.html">The Map Lies</a> <span class="badge live">Live</span></h3>
+        <h3><a href="the-map-lies.html">The Map Lies</a></h3>
         <div class="meta">React 19 · TypeScript · installable PWA</div>
-        <p>You cross a dark dungeon by lantern light, guided by a minimap that always lies. Spot the difference between map and reality, and call out the lie.</p>
-        <ul>
+        <dl class="why"><div><dt>The idea</dt><dd>A puzzle-stealth game about doubting the one tool you were given.</dd></div><div><dt>The challenge</dt><dd>Most games teach you to trust the minimap. Here you cross a dark dungeon by lantern light and have to catch the map lying.</dd></div><div><dt>Why it’s special</dt><dd>Endless generated levels, with a validator that proves each one can be solved without guessing. Checked on 500 levels.</dd></div></dl>
+      <details><summary>Under the hood</summary><ul>
           <li>Seeded procedural generator for an endless mode.</li>
           <li>A validator that proves every level is solvable without guessing – checked on 500 generated levels.</li>
-        </ul>
+        </ul></details>
         <div class="links">
           <a class="btn sm" href="https://yakov-ashgar27.github.io/the-map-lies/">▶ Play</a>
           <a class="btn ghost sm" href="the-map-lies.html">Case study</a>
@@ -513,18 +606,17 @@
         </div>
       </div>
     </article>
-
-    <article class="pcard">
+<article class="pcard">
       <a class="media" href="play/bomberman/" aria-label="Play Bomberman in the browser"><img src="img/projects/bomberman.webp" width="1600" height="1000" alt="Bomberman in the browser: level 1 with flames, a power-up and enemies" loading="lazy"></a>
       <div class="body">
         <div class="eyebrow">Software engineering course</div>
-        <h3><a href="bomberman.html">Bomberman</a> <span class="badge live">Live</span></h3>
+        <h3><a href="bomberman.html">Bomberman</a></h3>
         <div class="meta">Python · Pygame · team of 4 · browser edition in JavaScript</div>
-        <p>A complete Bomberman clone: 5 levels, enemies that hunt you with BFS path-finding, chain-reaction explosions, Hebrew and English, and a high-score table.</p>
-        <ul>
+        <dl class="why"><div><dt>The idea</dt><dd>Rebuild a classic game the way a professional team would build software.</dd></div><div><dt>The challenge</dt><dd>Game code easily becomes tangled and hard to test. Our team of 4 kept the rules fully separate from the graphics.</dd></div><div><dt>Why it’s special</dt><dd>Enemies hunt you with real path-finding, explosions chain, and 84 automated tests keep it honest. It plays in the browser too.</dd></div></dl>
+      <details><summary>Under the hood</summary><ul>
           <li>Game logic fully separated from the display, so it runs headless.</li>
           <li>84 automated tests, about 95% coverage of the logic code, plus a full SRS.</li>
-        </ul>
+        </ul></details>
         <div class="links">
           <a class="btn sm" href="play/bomberman/">▶ Play</a>
           <a class="btn ghost sm" href="bomberman.html">Case study</a>
@@ -532,7 +624,8 @@
         </div>
       </div>
     </article>
-  </div>
+    </div>
+  </section>
 
   <!-- EXPERIENCE -->
   <h2 id="experience">experience</h2>
@@ -613,6 +706,26 @@
       var next = dark ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  })();
+</script>
+<script src="js/nexus-scene.js" defer></script>
+<script>
+  (function () {
+    var groups = [].slice.call(document.querySelectorAll('.group')), picks = [].slice.call(document.querySelectorAll('[data-pick]'));
+    function pick(id) {
+      groups.forEach(function (g) { g.hidden = id !== 'all' && g.dataset.group !== id; });
+      picks.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.pick === id)); });
+    }
+    picks.forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.pick); }); });
+    var cards = [].slice.call(document.querySelectorAll('.group .pcard')), prev = null;
+    document.getElementById('surprise').addEventListener('click', function () {
+      var next; do { next = cards[Math.floor(Math.random() * cards.length)]; } while (next === prev);
+      if (prev) prev.classList.remove('hit');
+      pick('all'); prev = next; next.classList.add('hit');
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      next.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+      setTimeout(function () { next.classList.remove('hit'); }, 3500);
     });
   })();
 </script>
