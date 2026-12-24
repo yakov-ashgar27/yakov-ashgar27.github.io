@@ -291,6 +291,11 @@
   .nx-steps button.on[data-stage="1"], .nx-steps button.on[data-stage="2"] { background: #ff9d5c; border-color: #ff9d5c; }
   .nx-steps button.on[data-stage="3"] { background: #34d399; border-color: #34d399; }
   .nx-cap { font-size: 12px; color: #84a4b1; margin: 0; padding: 0 20px 16px; text-align: center; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 10px 0 8px; }
+  .shots figure { margin: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .shots img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+  .shots figcaption { font-size: 13px; color: var(--muted); padding: 8px 12px; }
+  .ready { border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 8px 0 14px; }
   .nx-why { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #17404f; background: rgba(0,0,0,.18); }
   .nx-why > div { padding: 18px 22px 20px 34px; } .nx-why > div + div { border-left: 1px solid #17404f; padding-left: 22px; }
   .nx-why b { display: block; color: #6fd6ef; font-size: 14px; margin-bottom: 4px; } .nx-why p { margin: 0; font-size: 15px; color: #d3e4ea; }
@@ -334,7 +339,7 @@
     <div class="fact"><div class="k">Type</div><div class="v">Business analytics platform</div></div>
     <div class="fact"><div class="k">Built for</div><div class="v">Energy, facility and operations managers</div></div>
     <div class="fact"><div class="k">Stack</div><div class="v">Python · FastAPI · PostgreSQL · React · TypeScript</div></div>
-    <div class="fact"><div class="k">Tests</div><div class="v">700+ automated, all passing</div></div>
+    <div class="fact"><div class="k">Tests</div><div class="v">1,100+ automated, all passing</div></div>
   </div>
 
   <h2>from sensor data to a proven saving</h2>
@@ -363,10 +368,29 @@
     <div class="r"><b>No outside AI needed</b><span>The core analysis is designed to run on site, without sending data to an external AI service.</span></div>
   </div>
 
+  <h2>the product</h2>
+  <p class="note">Actual screenshots of the web interface, on a synthetic demonstration facility (no real site or customer data).</p>
+  <div class="shots">
+    <figure><a href="img/projects/nexusgrid/dashboard.webp"><img src="img/projects/nexusgrid/dashboard.webp" alt="NexusGrid AI dashboard with energy, cooling and capacity overview on a synthetic facility" loading="lazy" width="1280"></a><figcaption>Dashboard</figcaption></figure>
+    <figure><a href="img/projects/nexusgrid/energy-intelligence.webp"><img src="img/projects/nexusgrid/energy-intelligence.webp" alt="Energy intelligence page with PUE, energy split and power over time" loading="lazy" width="1280"></a><figcaption>Energy intelligence</figcaption></figure>
+    <figure><a href="img/projects/nexusgrid/scenario-simulator.webp"><img src="img/projects/nexusgrid/scenario-simulator.webp" alt="Scenario simulator comparing a change against operating constraints" loading="lazy" width="1280"></a><figcaption>Scenario simulator</figcaption></figure>
+    <figure><a href="img/projects/nexusgrid/executive-summary.webp"><img src="img/projects/nexusgrid/executive-summary.webp" alt="Executive summary report separating estimated opportunity from verified savings" loading="lazy" width="1280"></a><figcaption>Executive summary</figcaption></figure>
+    <figure><a href="img/projects/nexusgrid/dashboard-hebrew.webp"><img src="img/projects/nexusgrid/dashboard-hebrew.webp" alt="The dashboard in Hebrew, right to left" loading="lazy" width="1280"></a><figcaption>Hebrew, right to left</figcaption></figure>
+  </div>
+
+  <h2>how it is built</h2>
+  <div class="role">
+    <div class="r"><b>On the customer's premises</b><span>A web application, an API and a background worker on one Linux server with PostgreSQL, installed offline from a versioned package (native or Docker).</span></div>
+    <div class="r"><b>Read-only connectors</b><span>Files and historical exports, REST, Prometheus and Redfish, each with a recorded authorisation and a data-quality review before anything is stored.</span></div>
+    <div class="r"><b>Separated customers</b><span>Every organisation's data is isolated in the database, with roles, approvals and an audit trail.</span></div>
+    <div class="r"><b>Licensing and updates</b><span>Signed licences checked on the server, and in-place updates with approval, automatic backup and automatic undo.</span></div>
+  </div>
+
   <h2>where it stands</h2>
+  <div class="ready"><b>Readiness (December 2026): demonstration ready.</b> Not yet pilot ready or production ready: it has run on synthetic and simulated data only, and the steps below come first.</div>
   <div class="now">
-    <div class="panel"><h3>Working today</h3><ul><li>The full path from data to report, running locally</li><li>28 product pages with sign-in and roles</li><li>Data import from files and common monitoring interfaces, tested on sample data</li><li>700+ automated tests across the server, the interface and complete user journeys</li></ul></div>
-    <div class="panel"><h3>Still ahead</h3><ul><li>A first connection to a real site. So far it has run on synthetic data only</li><li>An independent security and privacy review</li><li>An installation package</li><li>A public version of the full product</li></ul></div>
+    <div class="panel"><h3>Working today</h3><ul><li>The full path from data to report, on a synthetic facility</li><li>28 product pages with sign-in and roles, in English and Hebrew</li><li>An offline installation package, tested with updates, backup and restore on clean Ubuntu machines</li><li>1,100+ automated tests across the server, the interface and complete user journeys</li></ul></div>
+    <div class="panel"><h3>Still ahead</h3><ul><li>A first pilot on a real site, with read-only data</li><li>An independent security and privacy review</li><li>Production licensing and a release approved for production</li><li>A public version of the full product</li></ul></div>
   </div>
   <p class="note">The code and the analysis methods are private for now. I’m happy to talk about the project and what I learned building it.</p>
 
