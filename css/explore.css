@@ -3,11 +3,14 @@
 .g-biz { --accent: #0f766e; --accent-soft: rgba(15,118,110,.08); --p1: #0f4a47; --p2: #051f20; --hi: #6fe3d3; --edge: #1c5f5a; }
 .g-watch { --accent: #c2410c; --accent-soft: rgba(194,65,12,.08); --p1: #5b2411; --p2: #210c07; --hi: #ffb48a; --edge: #74351d; }
 .g-play { --accent: #be185d; --accent-soft: rgba(190,24,93,.08); --p1: #5f1238; --p2: #240716; --hi: #ffa6cb; --edge: #7b2450; }
+.g-ir { --accent: #1d4ed8; --accent-soft: rgba(29,78,216,.07); --p1: #0b3a45; --p2: #061f26; --hi: #ffcb2e; --edge: #1f5662; }
 :root[data-theme="dark"] .g-ai { --accent: #b69cff; } :root[data-theme="dark"] .g-biz { --accent: #4fd1c0; }
 :root[data-theme="dark"] .g-watch { --accent: #ff9d66; } :root[data-theme="dark"] .g-play { --accent: #ff8fc0; }
+:root[data-theme="dark"] .g-ir { --accent: #8fb4ff; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .g-ai { --accent: #b69cff; } :root:not([data-theme="light"]) .g-biz { --accent: #4fd1c0; }
   :root:not([data-theme="light"]) .g-watch { --accent: #ff9d66; } :root:not([data-theme="light"]) .g-play { --accent: #ff8fc0; }
+  :root:not([data-theme="light"]) .g-ir { --accent: #8fb4ff; }
 }
 main[class^="g-"] .btn:not(.ghost) { color: var(--bg); }
 
