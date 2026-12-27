@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ATLAS – Project | Yakov Ashgar</title>
-<meta name="description" content="ATLAS by Yakov Ashgar is a prototype that spots connection trouble early and shows what it could become. Version 0.3.0 is a simulation on synthetic data.">
+<meta name="description" content="ATLAS by Yakov Ashgar is a prototype that spots connection trouble early and shows what it could become. Version 0.4.0 adds read-only monitoring, not yet tried on a real network.">
 <meta name="author" content="Yakov Ashgar">
 <link rel="canonical" href="https://yakov-ashgar27.github.io/atlas.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="ATLAS – Project | Yakov Ashgar">
-<meta property="og:description" content="ATLAS by Yakov Ashgar is a prototype that spots connection trouble early and shows what it could become. Version 0.3.0 is a simulation on synthetic data.">
+<meta property="og:description" content="ATLAS by Yakov Ashgar is a prototype that spots connection trouble early and shows what it could become. Version 0.4.0 adds read-only monitoring, not yet tried on a real network.">
 <meta property="og:url" content="https://yakov-ashgar27.github.io/atlas.html">
 <meta property="og:site_name" content="Yakov Ashgar">
 <meta property="og:image" content="https://yakov-ashgar27.github.io/photo.jpg">
@@ -288,7 +288,7 @@
   <div class="eyebrow">Early warning · in development</div>
   <h1><b>ATLAS</b></h1>
   <p class="lead">A video call rarely breaks without warning. ATLAS explores what a computer could tell you in the minutes before: what is changing, what it might become, and what would help.</p>
-  <p class="note"><b>Where it stands:</b> version 0.3.0 is a simulation. All networks, faults and results in it are synthetic. It does not measure a real network yet, and the code is private.</p>
+  <p class="note"><b>Where it stands:</b> version 0.4.0 has two parts. The simulation, shown on this page, is entirely synthetic. Read-only monitoring of a real connection is built, but has not been tried on a real network yet. The code is private.</p>
 
   <section class="xp" aria-label="Interactive example">
     <div class="xp-head"><h2>One weakening link, step by step</h2><p>A sample scenario from the prototype.</p></div>
@@ -302,7 +302,7 @@
     <p class="xp-note">Simulated readings.</p>
     <div class="xw"><div><b>The purpose</b><p>Notice connection trouble early, while everything still works, and show what it could become.</p></div><div><b>The problem it solves</b><p>Most tools speak up after the call has already frozen. By then there is little left to prevent.</p></div><div><b>Why it’s special</b><p>It shows several possible futures instead of one forecast, and it keeps score of how often its own predictions came true.</p></div></div>
   </section>
-  <div class="facts"><div class="fact"><div class="k">Type</div><div class="v">Windows desktop prototype</div></div><div class="fact"><div class="k">Scenarios</div><div class="v">19, plus a what-if builder</div></div><div class="fact"><div class="k">Stack</div><div class="v">JavaScript · Electron</div></div><div class="fact"><div class="k">Tests</div><div class="v">18 automated + an install check on Windows</div></div></div>
+  <div class="facts"><div class="fact"><div class="k">Type</div><div class="v">Windows desktop prototype</div></div><div class="fact"><div class="k">Scenarios</div><div class="v">19, plus a what-if builder</div></div><div class="fact"><div class="k">Stack</div><div class="v">JavaScript · Electron</div></div><div class="fact"><div class="k">Tests</div><div class="v">24 automated + an install check on Windows</div></div></div>
 
   <h2>what it looks like</h2>
   <div class="shots"><figure class="shot"><img src="img/projects/atlas.webp" width="1600" height="1000" alt="Digital twin of a computer beside a tree of possible futures" loading="lazy"><figcaption>The computer now, and where this could go</figcaption></figure><figure class="shot"><img src="img/explore/atlas-investigate.webp" width="1600" height="1000" alt="Signal and reply-time charts with possible causes" loading="lazy"><figcaption>What was observed, and why it might be happening</figcaption></figure><figure class="shot"><img src="img/explore/atlas-prevent.webp" width="1600" height="1000" alt="Suggested actions with side effects" loading="lazy"><figcaption>What could lower the risk</figcaption></figure></div>
@@ -312,7 +312,7 @@
   <div class="stats" style="margin-top:0"><div class="stat"><div class="n">63%</div><div class="l">of gradual trouble was flagged before it hurt</div></div><div class="stat"><div class="n">17%</div><div class="l">of harmless changes caused an unnecessary interruption</div></div><div class="stat"><div class="n">52%</div><div class="l">of medium-confidence predictions came true</div></div></div>
 
   <h2>what comes next</h2>
-  <div class="role"><div class="r"><b>Real readings</b><span>Measuring an actual computer and network instead of a simulated one.</span></div><div class="r"><b>Background monitoring</b><span>Running quietly and speaking up only when it matters.</span></div></div>
+  <div class="role"><div class="r"><b>A week on a real computer</b><span>Seven days of read-only monitoring, to learn how often real trouble shows an early sign.</span></div><div class="r"><b>Earlier alerts, without more noise</b><span>Tuning the alert rules on real readings instead of simulated ones.</span></div></div>
 
   <h2>tech stack</h2>
   <div class="chips"><span class="chip">JavaScript</span><span class="chip">Electron</span><span class="chip">Node.js</span><span class="chip">NSIS installer</span><span class="chip">GitHub Actions</span></div>
