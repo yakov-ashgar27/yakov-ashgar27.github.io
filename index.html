@@ -513,7 +513,7 @@
       <div class="meta">University of Haifa · Python · FastAPI · MCP · with Claude as pair programmer</div>
       <dl class="why"><div><dt>The purpose</dt><dd>Help tenants spot unfair clauses before they sign, and know what to ask for instead.</dd></div><div><dt>The problem it solves</dt><dd>Rental contracts are long, the law is written in another language of its own, and most people sign without checking.</dd></div><div><dt>Why it’s special</dt><dd>Every finding quotes the exact section of the law, and a second agent rejects anything without a source.</dd></div></dl>
       <details><summary>Under the hood</summary><ul>
-        <li>Search engine from scratch: inverted index, <b>BM25</b>, vector search (LSA), rank fusion and query expansion.</li>
+        <li>Search engine from scratch: Boolean, <b>BM25</b>, language model, LSA and dense retrieval on a Hebrew <b>Word2Vec</b> trained for the project, ordered by a learned ranker.</li>
         <li>An agent picks tools over <b>MCP</b>, including the official price index and a holiday calendar.</li>
         <li>Independent test: <b>9 of 12</b> unfair clauses found on the first run, with no false alarms on 12 fair ones. On six whole contracts: 10 of 25.</li>
         <li>Every check gives a clear summary and a <b>PDF report</b>, and is kept on the user’s device.</li>
